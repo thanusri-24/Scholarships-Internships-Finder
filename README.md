@@ -59,7 +59,7 @@ Open an issue with the programme name and the official link, or send a pull requ
 
 **Team:-**
 
-- Team name: add here
+- Team name: ElevateHer
 - Members: Thanusri S S,Akshaya Sriram
 
 **Disclaimer:**
