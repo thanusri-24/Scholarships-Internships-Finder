@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SheRise | Scholarships &amp; Internships for Girls and Students</title>
+<meta name="description" content="SheRise helps girls and students in India find scholarships, internships and skill resources, with deadlines and links to official sources.">
+<meta property="og:title" content="SheRise – Your Opportunity, Your Future">
+<meta property="og:description" content="Find scholarships and internships for girls and students in India.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌸</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#fff9fc;color:#302333}
+header{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:18px 6%;box-shadow:0 2px 12px #eadce5;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:bold;color:#bd4385}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav button{border:0;background:none;color:#493344;cursor:pointer;font-size:14px;font-weight:bold}
+nav button:hover{color:#d34c91}
+button,.btn{cursor:pointer}
+.hero{padding:85px 8%;background:linear-gradient(120deg,#ffe3f0,#f7eaff);display:flex;align-items:center;justify-content:space-between;gap:30px;flex-wrap:wrap}
+.hero-content{max-width:600px}
+.hero h1{font-size:48px;color:#9d3371;margin-bottom:18px}
+.hero p{font-size:18px;line-height:1.7;margin-bottom:25px}
+.primary{background:#bd4385;color:white;border:0;padding:12px 22px;border-radius:8px;font-weight:bold}
+.secondary{background:#fff;color:#bd4385;border:1px solid #bd4385;padding:11px 20px;border-radius:8px}
+.hero-art{font-size:120px}
+section.page{display:none;padding:45px 7%;min-height:75vh}
+section.page.active{display:block}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px;color:#a83877;margin-bottom:10px}
+.section-title p{color:#756875}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{background:white;border-radius:13px;padding:22px;box-shadow:0 3px 15px #eadce5}
+.card h3{color:#a83877;margin-bottom:12px}
+.card p{line-height:1.6;color:#665b66;margin-bottom:10px}
+.card button{margin-top:10px}
+form{max-width:480px;margin:20px auto;background:white;padding:28px;border-radius:14px;box-shadow:0 3px 15px #eadce5}
+form h2{text-align:center;color:#a83877;margin-bottom:20px}
+input,select,textarea{width:100%;padding:12px;margin:9px 0 15px;border:1px solid #dfcbd8;border-radius:7px;font-size:14px}
+label{font-weight:bold;font-size:14px}
+.form-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;margin-bottom:25px}
+.stat{background:#fae5f0;padding:20px;border-radius:12px;text-align:center}
+.stat strong{display:block;font-size:28px;color:#ad3979;margin-bottom:6px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.filters input,.filters select{max-width:260px;margin:0}
+.tag{display:inline-block;background:#f9e3ef;color:#a83877;padding:5px 9px;border-radius:20px;font-size:12px;margin:5px 4px 5px 0}
+footer{text-align:center;background:#3e2940;color:white;padding:25px}
+.hidden{display:none!important}
+.notice{background:#fff0f6;padding:12px;border-radius:8px;margin:15px 0;color:#8d3268}
+.post{border-bottom:1px solid #eee;padding:15px 0}
+@media(max-width:750px){
+header{align-items:flex-start;flex-direction:column;gap:15px}
+nav{gap:12px}
+.hero h1{font-size:35px}
+.hero-art{font-size:75px}
+}
+/* ---- additions ---- */
+nav a{color:#493344;font-size:14px;font-weight:bold;text-decoration:none;padding:6px 2px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current=page]{color:#bd4385;border-color:#bd4385}
+a{color:#a83877}
+:focus-visible{outline:3px solid #6b2a9e;outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px;z-index:99}.skip:focus{left:10px}
+.lang{width:auto;margin:0;padding:6px 8px}
+.btn{display:inline-block;text-decoration:none;font-weight:bold}
+.badge{background:#bd4385;color:#fff;padding:5px 9px;border-radius:20px;font-size:12px;margin:5px 4px 5px 0;display:inline-block}
+.filters label{display:flex;align-items:center;gap:6px;font-weight:normal}
+.filters input[type=checkbox]{width:auto;margin:0}
+.card .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.card small{color:#756875}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;flex-wrap:wrap}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#3e2940;color:#fff;padding:12px 20px;border-radius:8px;z-index:50}
+.page h3.sub{margin:22px 0 8px;color:#a83877}
+.prose{max-width:760px;margin:auto;line-height:1.7}.prose p,.prose ul{margin-bottom:14px}.prose ul{padding-left:22px}
+@media(max-width:750px){nav{gap:10px}}
+/* deadlines */
+.badge.open{background:#2f7d4f}
+.badge.soon{background:#b44a08}
+.badge.closed{background:#6e5f6c}
+.badge.none{background:#7a4a8f}
+.dl{background:#fff0f6;border-left:4px solid #bd4385;padding:8px 10px;border-radius:6px;margin-bottom:10px}
+.card.is-closed{opacity:.78}
+.sortnote{text-align:center;color:#756875;font-size:13px;margin:-6px 0 16px}
+
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="#home" style="text-decoration:none">🌸 SheRise</a>
+<nav aria-label="Main">
+<a href="#home" data-i18n="nav_home">Home</a>
+<a href="#scholarships" data-i18n="nav_sch">Scholarships</a>
+<a href="#internships" data-i18n="nav_int">Internships</a>
+<a href="#skills" data-i18n="nav_skills">Skills</a>
+<a href="#dashboard" data-i18n="nav_dash">My Dashboard</a>
+<a href="#profile" data-i18n="nav_prof">Profile</a>
+<a href="#about" data-i18n="nav_about">About &amp; Privacy</a>
+<select id="lang" class="lang" aria-label="Language"><option value="en">English</option><option value="ta">தமிழ்</option><option value="hi">हिन्दी</option></select>
+</nav>
+</header>
+
+<main id="main" tabindex="-1">
+<section id="home" class="page">
+<div class="hero">
+<div class="hero-content">
+<h1 data-i18n="h_title">Your Dreams. Your Opportunities. Your Future.</h1>
+<p data-i18n="h_sub">SheRise brings scholarships, internships and learning resources for girls and students together in one place, always linking to the official source.</p>
+<a class="primary btn" href="#scholarships" data-i18n="h_cta1">Find Scholarships</a>
+<a class="secondary btn" href="#internships" data-i18n="h_cta2">Find Internships</a>
+</div>
+<div class="hero-art" aria-hidden="true">👩🏻‍🎓</div>
+</div>
+<div style="padding:45px 0">
+<div class="section-title"><h2 data-i18n="h_feat">Everything You Need to Rise</h2></div>
+<div class="cards">
+<div class="card"><h3>🎓 <span data-i18n="nav_sch">Scholarships</span></h3><p>School and college financial support, with a girls-only filter.</p><a class="secondary btn" href="#scholarships">Explore</a></div>
+<div class="card"><h3>💼 <span data-i18n="nav_int">Internships</span></h3><p>Career exposure for school students and internships for college students, filterable by city.</p><a class="secondary btn" href="#internships">Explore</a></div>
+<div class="card"><h3>📚 <span data-i18n="nav_skills">Skills</span></h3><p>Free resources to build skills and prepare your resume.</p><a class="secondary btn" href="#skills">Start Learning</a></div>
+<div class="card"><h3>📌 <span data-i18n="nav_dash">My Dashboard</span></h3><p>Save opportunities and track what you have applied for.</p><a class="secondary btn" href="#dashboard">Open</a></div>
+</div>
+</div>
+</section>
+
+<section id="scholarships" class="page">
+<div class="section-title"><h2 data-i18n="t_sch">Scholarship Opportunities 🎓</h2><p data-i18n="d_sch">Find school-level and college-level financial support.</p></div>
+<div class="notice" data-i18n="notice">Details change every year. Always confirm eligibility, amounts and deadlines on the official page before applying. SheRise is not affiliated with any provider.</div>
+<div class="filters" id="f-scholarships" role="search"></div>
+<p class="sortnote">Sorted by closest deadline: open first, then rolling or unconfirmed, then closed.</p>
+<div id="list-scholarships" class="cards" aria-live="polite"></div>
+</section>
+
+<section id="internships" class="page">
+<div class="section-title"><h2 data-i18n="t_int">Internship Opportunities 💼</h2><p data-i18n="d_int">School career exposure, post-Class-12 and college internships, with a city filter.</p></div>
+<div class="notice">School students under 18 have few formal internships, so the school section lists clearly labelled career-exposure programmes. <span data-i18n="notice">Confirm details on the official page.</span></div>
+<div class="filters" id="f-internships" role="search"></div>
+<p class="sortnote">Sorted by closest deadline: open first, then rolling or unconfirmed, then closed.</p>
+<div id="list-internships" class="cards" aria-live="polite"></div>
+</section>
+
+<section id="skills" class="page">
+<div class="section-title"><h2 data-i18n="nav_skills">Skills</h2><p>Free resources to learn, grow and prepare.</p></div>
+<div class="cards" id="skillList"></div>
+</section>
+
+<section id="dashboard" class="page">
+<div class="section-title"><h2 data-i18n="nav_dash">My Dashboard</h2><p id="welcome"></p></div>
+<div class="stats">
+<div class="stat"><strong id="savedCount">0</strong>Saved</div>
+<div class="stat"><strong id="appliedCount">0</strong>Applied</div>
+</div>
+<div class="card"><h3>Saved opportunities</h3><div id="savedList"></div><h3 class="sub">Applications I am tracking</h3><div id="appliedList"></div></div>
+<p style="margin-top:15px"><small>Stored only in this browser. Clearing browser data removes it.</small></p>
+</section>
+
+<section id="profile" class="page">
+<div class="section-title"><h2 data-i18n="nav_prof">Profile</h2><p>Optional. Saved only on your device and never sent anywhere.</p></div>
+<form id="profileForm">
+<label for="pName">Name</label><input id="pName" autocomplete="name">
+<label for="pEdu">Education</label><input id="pEdu" placeholder="e.g. B.Tech Information Technology">
+<label for="pYear">Stage</label>
+<select id="pYear"><option value="">Select</option><option>School</option><option>1st Year</option><option>2nd Year</option><option>3rd Year</option><option>4th Year</option><option>Graduate</option></select>
+<label for="pGoal">Career goal</label><textarea id="pGoal"></textarea>
+<label for="pSkills">Skills</label><input id="pSkills" placeholder="e.g. HTML, Python">
+<button class="primary" type="submit">Save Profile</button>
+</form>
+</section>
+
+<section id="about" class="page">
+<div class="prose">
+<div class="section-title"><h2>About &amp; Privacy</h2></div>
+<p>SheRise helps girls and students in India discover scholarships and internships. It lists programmes and links to the <b>official</b> page for each; it does not accept applications.</p>
+<h3 class="sub">Privacy</h3>
+<ul><li>No account or password is needed.</li><li>Saved items and your optional profile stay in your browser (localStorage). Nothing is uploaded to a server.</li><li>You can delete everything below at any time.</li></ul>
+<button class="secondary" id="clearData">Delete my saved data</button>
+<h3 class="sub">Accuracy</h3>
+<p>Each listing shows when it was last checked, or says it has not yet been re-verified. Deadlines marked "reported" or "expected" come from news and aggregator pages and may differ from the official notice. Eligibility, amounts and deadlines change, so verify on the provider's site. SheRise is not affiliated with any listed organisation.</p>
+<h3 class="sub">Suggest or correct a listing</h3>
+<p><a href="https://github.com/thanusri-24/sherise/issues/new" target="_blank" rel="noopener noreferrer">Open an issue on GitHub ↗</a>.</p>
+</div>
+</section>
+</main>
+
+<footer>
+<p>© 2026 SheRise | Discover Opportunities. Build Skills. Shape Your Future.</p>
+<p style="margin-top:8px">Built for the SheRise Hackathon. Not affiliated with listed providers.</p>
+</footer>
+<script>
+"use strict";
+/* SheRise data.
+   deadline: "YYYY-MM-DD" (last day to apply) or null.
+   dlNote: "reported" | "expected" when the date comes from news/aggregators or is a pattern, not an official notice.
+   dlLabel: "rolling" (open all year) or "check" (no confirmed date) when deadline is null.
+   Set verified:true and lastVerified only after checking the official page. */
+const SCHOLARSHIPS=[
+ {id:"s2",title:"CBSE Single Girl Child Merit Scholarship",audience:"School students",category:"School",provider:"Central Board of Secondary Education (CBSE)",amount:"₹500 to ₹1,000 per month for up to 2 years (sources differ; see the CBSE notice)",description:"For single girl children who passed CBSE Class X with at least 60% and continue in Classes XI–XII at a CBSE-affiliated school. Tuition fee conditions apply (reported cap: ₹1,500 per month).",link:"https://cbse.gov.in/cbsenew/scholar.html",status:"CBSE usually opens applications in autumn (the 2025 deadline was extended to 20 Nov 2025). Check the CBSE scholarship page for the current notice.",girlsOnly:true,lastVerified:"2026-12-11",verified:true,region:"All India",incomeLimit:null,community:"Open to all",deadline:null,dlLabel:"check"},
+ {id:"s6",title:"PM-USP Central Sector Scholarship (CSSS)",audience:"College students",category:"General",provider:"Department of Higher Education, Government of India",amount:"₹12,000 per year (first three years of UG); ₹20,000 per year (4th–5th year and PG)",description:"For students above the 80th percentile in their Class 12 board who study regular college or university courses and have a family income up to ₹4.5 lakh. About half of the scholarships are reserved for girls.",link:"https://scholarships.gov.in/All-Scholarships",status:"The 2026–27 window opened on 1 June 2026; reported deadlines range from 31 Oct to 31 Dec 2026 after extensions. Check NSP.",girlsOnly:false,lastVerified:"2026-12-11",verified:true,region:"All India",incomeLimit:4.5,community:"Open to all",deadline:"2026-12-31",dlNote:"reported"},
+ {id:"s8",title:"PG Indira Gandhi Scholarship for Single Girl Child",audience:"College students",category:"Postgraduate",provider:"University Grants Commission (UGC)",amount:"₹36,200 per year for 2 years (as per scheme)",description:"For a single girl child admitted to the first year of a regular, full-time, non-professional Master's course. She must be under 30 at admission. About 3,000 seats a year.",link:"https://www.ugc.gov.in/Scholarships/stu_Scholarship4",status:"Applications usually run through NSP between about August and November. Check NSP for 2026–27.",girlsOnly:true,lastVerified:"2026-12-11",verified:true,region:"All India",incomeLimit:null,community:"Open to all",deadline:null,dlLabel:"check"},
+ {id:"s10",title:"Pudhumai Penn (Moovalur Ramamirtham Ammaiyar Higher Education Assurance Scheme)",audience:"College students",category:"General",provider:"Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",amount:"₹1,000 per month",description:"For girls who studied Classes 6–12 in Tamil Nadu government or government-aided schools and now pursue an undergraduate degree, diploma or ITI course. Applications are routed through your college and the state portal.",link:"https://pudhumaipenn.tn.gov.in",status:"Check the portal and your college for the current cycle.",region:"Tamil Nadu",incomeLimit:null,community:"Open to all",girlsOnly:true,verified:true,lastVerified:"2026-12-11",deadline:null,dlLabel:"check"},
+ {id:"s11",title:"HDFC Bank Parivartan ECSS Scholarship 2026–27",audience:"School & college students",category:"General",provider:"HDFC Bank (Parivartan CSR programme), applications via Buddy4Study",amount:"₹15,000 to ₹75,000 per year, depending on level of study",description:"Merit-cum-need support for students from Class 1 to postgraduate level, including diploma, ITI and polytechnic, who have faced a financial crisis in the past three years. Minimum 55% in the last exam and family income up to ₹2.5 lakh per year.",link:"https://parivartanecss.com",status:"The deadline was extended from 31 Aug to 31 Oct and then to 15 Dec 2026 (reported). Confirm on the official portal.",girlsOnly:false,lastVerified:"2026-12-12",verified:true,region:"All India",incomeLimit:2.5,community:"Open to all",deadline:"2026-12-15",dlNote:"reported"},
+ {id:"s12",title:"Amazon Future Engineer Scholarship (India)",audience:"College students",category:"Engineering",provider:"Amazon India with the Foundation for Excellence (FFE)",amount:"₹50,000 per year, renewable until the degree is complete, plus a laptop",description:"For first-year female students in B.E./B.Tech or integrated M.Tech in computer science, IT or allied branches from low-income families (family income below about ₹3 lakh per year, as reported). Includes bootcamps, mentorship and a chance at a paid eight-week Amazon internship after second year.",link:"https://www.amazonfutureengineer.in",status:"Some listings show a deadline of 31 Dec 2026 and another shows 30 Nov 2026. Confirm on the official page.",girlsOnly:true,lastVerified:"2026-12-12",verified:true,region:"All India",incomeLimit:3,community:"Open to all",deadline:"2026-12-31",dlNote:"reported"},
+ {id:"s13",title:"Kotak Kanya Scholarship 2026–27",audience:"College students",category:"Professional courses",provider:"Kotak Education Foundation (Kotak Mahindra Group CSR)",amount:"₹1.5 lakh per year until the professional degree is complete (subject to terms)",description:"For meritorious girls with 75% or more in Class 12 (or equivalent CGPA) and family income below ₹6 lakh per year, who have secured admission to a professional undergraduate course. Includes mentoring and life-skills support. About 500 new scholars are selected in 2026–27.",link:"https://kotakeducationfoundation.org/kotak-kanya-scholarship",status:"Sources give different closing dates for 2026–27 (August to December). Check the official page for the current status.",girlsOnly:true,lastVerified:"2026-12-12",verified:true,region:"All India",incomeLimit:6,community:"Open to all",deadline:null,dlLabel:"check"},
+ {id:"s16",title:"Tamil Pudhalvan Scheme (for boys)",audience:"College students",category:"General",provider:"Department of Social Welfare & Women Empowerment, Government of Tamil Nadu",amount:"₹1,000 per month",description:"For boys who studied Classes 6–12 in Tamil Nadu government or government-aided schools and now pursue higher education. The companion scheme to Pudhumai Penn for girls.",link:"https://dte.tn.gov.in/tamil-pudhalvan",status:"Applications run through the state portal and your college. Check the official page for the current cycle.",girlsOnly:false,lastVerified:"2026-12-12",verified:true,region:"Tamil Nadu",incomeLimit:null,community:"Open to all",deadline:null,dlLabel:"check"},
+ {id:"s18",title:"AICTE Sarswati Scholarship (BBA / BCA / BMS)",audience:"College students",category:"Management & computer applications",provider:"All India Council for Technical Education (AICTE)",amount:"₹25,000 per year for up to 3 years",description:"For girl students admitted to the first year of a full-time BBA, BCA or BMS degree at an AICTE-approved institution. Selection is by Class 12 merit within each state, with no entrance test. Family income up to ₹8 lakh; maximum two girls per family; Aadhaar required. About 3,110 scholarships a year (156 for Tamil Nadu).",link:"https://sarswati.aicte.gov.in",status:"Portal opened 15 Oct 2026. Submit early: your college must verify by 31 Jan 2027 and the portal closes on 28 Feb 2027 (per Buddy4Study; confirm on sarswati.aicte.gov.in).",girlsOnly:true,lastVerified:"2026-12-13",verified:true,region:"All India",incomeLimit:8,community:"Open to all",deadline:"2027-01-31",dlNote:"reported"},
+ {id:"s19",title:"Azim Premji Scholarship (Round 2)",audience:"College students",category:"General",provider:"Azim Premji Foundation",amount:"₹30,000 per year (up to ₹1.5 lakh in total)",description:"For girls who passed Class 10 and 12 from a government school or college in one of 21 eligible states/UTs and have taken first-year admission in a recognised undergraduate degree or diploma (2–5 years) in 2026–27. Not open to Azim Premji University students or existing Wipro scholarship holders. No application fee.",link:"https://azimpremjifoundation.org",status:"Round 1 has closed. Round 2 runs 10–31 Jan 2027. Check the Foundation's page for the list of eligible states, and apply only on the official site.",girlsOnly:true,lastVerified:"2026-12-13",verified:true,region:"All India",incomeLimit:null,community:"Open to all",deadline:"2027-01-31",dlNote:"reported"},
+ {id:"s20",title:"Tata Capital Pankh Scholarship 2026–27",audience:"School & college students",category:"General",provider:"Tata Capital Limited, applications via Buddy4Study",amount:"Up to ₹15,000 (Classes 11–12) or ₹18,000 (UG, diploma, ITI) per year",description:"For students in Classes 11–12 or in undergraduate, diploma or ITI courses at recognised institutions, with at least 60% in the previous year and family income up to ₹4 lakh. Covers 80–100% of tuition or course fees up to the limits shown.",link:"https://www.b4s.in/mgan/TCPS37",status:"Last date reported as 15 Dec 2026. Confirm on the application page.",girlsOnly:false,lastVerified:"2026-12-13",verified:true,region:"All India",incomeLimit:4,community:"Open to all",deadline:"2026-12-15",dlNote:"reported"},
+ {id:"s21",title:"TP Scholarship Programme 2026–27",audience:"School & college students",category:"General",provider:"TP (CSR programme), applications via Buddy4Study",amount:"Fixed ₹24,000 (Classes 11–12) or ₹30,000 (undergraduate)",description:"For Class 11–12 students at recognised schools, and undergraduates at colleges in areas where TP has an office. At least 60% in the previous class or semester and family income up to ₹5 lakh. Preference is given to girls, persons with disabilities and transgender applicants.",link:"https://www.buddy4study.com/article/tp-scholarship",status:"Last date reported as 3 Jan 2027. Confirm on the application page.",girlsOnly:false,lastVerified:"2026-12-13",verified:true,region:"All India",incomeLimit:5,community:"Open to all",deadline:"2027-01-03",dlNote:"reported"},
+ {id:"s22",title:"TSDPL Silver Jubilee Scholarship 2026–27",audience:"College students",category:"Technical & medical",provider:"Tata Steel Downstream Products Limited (TSDPL), applications via Buddy4Study",amount:"₹50,000 for one year (ITI/diploma) or ₹1,00,000 for one year (MBBS/BDS)",description:"For ITI and diploma students (at least 50% in Class 10) and MBBS/BDS students (at least 60% in Classes 10 and 12), in any year of study. Class 12 must have been completed in one of nine listed locations, which includes Chennai. Family income up to ₹5 lakh per year.",link:"https://www.b4s.in/tnge/TSDPL8",status:"Last date reported as 2 Jan 2027. Confirm on the application page.",girlsOnly:false,lastVerified:"2026-12-13",verified:true,region:"All India",incomeLimit:5,community:"Open to all",deadline:"2027-01-02",dlNote:"reported"},
+ {id:"s23",title:"Mahindra Saarthi Abhiyaan 2026–27",audience:"School & college students",category:"General",provider:"Mahindra & Mahindra Limited, applications via Buddy4Study",amount:"Fixed ₹10,000",description:"For girls who are daughters or wards of truck drivers and study in Class 11–12, a diploma after Class 10, or an undergraduate or postgraduate course. Students from across India can apply.",link:"https://www.b4s.in/tnge/MHSA4",status:"Last date reported as 15 Dec 2026 (two days away). Confirm on the application page.",girlsOnly:true,lastVerified:"2026-12-13",verified:true,region:"All India",incomeLimit:null,community:"Open to all",deadline:"2026-12-15",dlNote:"reported"}
+];
+const INTERNSHIPS=[
+ {id:"i1",title:"IIT Madras School Connect Programme",audience:"School students",category:"Career exploration",provider:"IIT Madras – Centre for Outreach and Digital Education (CODE)",duration:"8-week online courses; 4 batches a year",description:"For students in Classes IX–XII. Online courses on subjects such as AI, data science, aerospace and cybersecurity, with an IIT Madras CODE e-certificate. Students register through their school (schools pay no fee); a course fee of ₹500 has been reported. This is a career-exposure programme, not an internship.",link:"https://code.iitm.ac.in/schoolconnect/",status:"Registrations for the January 2027 batch opened on 20 Nov 2026.",location:"Online across India (IIT Madras, Chennai)",girlsOnly:false,lastVerified:"2026-12-11",region:"Online",verified:true,deadline:null,dlLabel:"check"},
+ {id:"i2",title:"Prime Minister's Internship Scheme (PMIS)",audience:"After Class 12 (18–25)",category:"Multiple sectors",provider:"Ministry of Corporate Affairs, Government of India",duration:"6 or 9 months",description:"For youth aged 18–25 who are not in full-time study or work, under guidelines revised in March 2026. Monthly stipend is ₹9,000 (₹8,100 from the government and ₹900 from the company). Graduates of premier institutes and CA/MBA holders are not eligible. Aadhaar is required. Registration is free.",link:"https://pminternship.mca.gov.in",status:"Round 3 is running, with companies posting internships on a rolling basis. Register only on the official portal; anyone asking for a fee is a scam.",location:"Across India; exact city depends on the company/establishment vacancy",girlsOnly:false,lastVerified:"2026-12-11",region:"Across India",verified:true,deadline:null,dlLabel:"rolling"},
+ {id:"i4",title:"IIT Madras – AMBE Summer Fellowship",audience:"College students",category:"Mechanical & aerospace engineering",provider:"Department of Applied Mechanics and Biomedical Engineering, IIT Madras",location:"Chennai",duration:"About 2 months (summer)",description:"In-person research internships through the IIT Madras Summer Fellowship Programme for B.Tech students who have completed the 6th semester and M.Tech students who have completed the 1st semester. Students from other institutes can apply through the CFTI MoU route. A stipend of ₹15,000 per month was reported for 2026.",link:"https://apm.iitm.ac.in/opportunities/internships",status:"Applications usually close in the last week of February (the 2026 deadline was 2 March).",girlsOnly:false,lastVerified:"2026-12-11",region:"Chennai",verified:true,deadline:null,dlLabel:"check"},
+ {id:"i5",title:"IIT Madras – Six-Month B.Tech Internship",audience:"College students",category:"Technology & engineering",provider:"IIT Madras Career Pathway Centre",location:"Chennai",duration:"6 months; first batch begins January 2027",description:"A six-month industry internship in the 6th semester for IIT Madras B.Tech students, starting January 2027. It is not open to students of other colleges.",link:"https://www.iitm.ac.in/happenings/press-releases-and-coverages/iit-madras-launches-six-month-internships-btech-students",status:"Starts in January 2027 for IIT Madras students only.",girlsOnly:false,lastVerified:"2026-12-11",region:"Chennai",verified:true,deadline:null,dlLabel:"check"},
+ {id:"i6",title:"AICTE National Internship Portal",audience:"College students",category:"Multiple sectors",provider:"AICTE, Ministry of Education, Government of India",duration:"From short weekly placements to semester internships",description:"Search internships from government bodies, public organisations and companies. Listings specify their own course, year, skill, location, duration and stipend requirements. Student registration is free.",link:"https://internship.aicte-india.org",status:"Listings are posted year-round; each shows its own eligibility, duration and stipend.",location:"Across India; each listing shows its city and work mode (filter for Chennai)",girlsOnly:false,lastVerified:"2026-12-11",region:"Across India",verified:true,deadline:null,dlLabel:"rolling"},
+ {id:"i7",title:"TULIP – Urban Learning Internship Programme",audience:"Recent graduates (diploma/UG/PG)",category:"Urban planning & engineering",provider:"Ministry of Housing & Urban Affairs × AICTE",duration:"8 weeks to 1 year",description:"Internships with Urban Local Bodies and Smart Cities. Open to Indian citizens who have completed a diploma, degree or postgraduate programme, within about 36 months of the result. Current students are generally not eligible. Stipend varies by host, and some are unpaid.",link:"https://internship.aicte-india.org",status:"Listings are posted year-round on the AICTE internship portal.",location:"Across India at participating Urban Local Bodies/Smart Cities; city is specified in each posting (check Chennai listings)",girlsOnly:false,lastVerified:"2026-12-11",region:"Across India",verified:true,deadline:null,dlLabel:"rolling"},
+ {id:"i8",title:"ISRO URSC Student Internship",audience:"College students",category:"Science & technology",provider:"U R Rao Satellite Centre (ISRO)",duration:"15–45 days",description:"For Indian UG, PG and PhD students (5th semester or 3rd year onwards) in regular on-campus courses with at least 60% or CGPA 6.32, or who finished within the last 6 months. Unpaid, and no accommodation or transport is provided. Slots are first-come, first-served.",link:"https://www.ursc.gov.in/hrd/students.jsp",status:"Windows open a few times a year (in 2026: 2 Feb and 3 Aug). Watch the portal for the next one.",location:"Bengaluru, Karnataka (URSC campus)",girlsOnly:false,lastVerified:"2026-12-11",region:"Bengaluru",verified:true,deadline:null,dlLabel:"check"},
+ {id:"i9",title:"ISRO ISTRAC Internship",audience:"College students",category:"Science & technology",provider:"ISRO Telemetry, Tracking and Command Network (ISTRAC)",duration:"Up to 45 days",description:"For UG, PG and PhD students with at least 60% or CGPA 6.32. Offline internships at ISTRAC Bengaluru, Lucknow or Sri Vijayapuram, depending on project availability.",link:"https://www.istrac.gov.in/Student_Internship.html",status:"Apply on the ISTRAC student internship page; check it for the current window.",location:"Bengaluru, Karnataka; limited seats also at Lucknow and Sri Vijayapuram",girlsOnly:false,lastVerified:"2026-12-11",region:"Bengaluru",verified:true,deadline:null,dlLabel:"check"},
+ {id:"i10",title:"NICSI Internship Programme",audience:"College students",category:"IT & e-Governance",provider:"National Informatics Centre Services Inc. (NICSI)",duration:"6 months (winter batch: Jan–Jun 2027)",description:"Paid internship for UG and PG students in relevant IT areas such as software, AI, cybersecurity and e-governance. About 30 interns per batch. The scheme does not fix a stipend amount, and a No Objection Certificate from your college may be needed.",link:"https://nicsi.nic.in/nicsi/internship/",status:"Winter 2026–27 batch applications are open from 20 Nov to 20 Dec 2026.",location:"New Delhi, India (NICSI office; confirm work location in the current notice)",girlsOnly:false,lastVerified:"2026-12-11",region:"New Delhi",verified:true,deadline:"2026-12-20"},
+ {id:"i11",title:"MWCD Internship Programme for Women",audience:"College students",category:"Policy & Social Welfare",provider:"Ministry of Women and Child Development, Government of India",location:"New Delhi (Ministry of Women and Child Development)",region:"New Delhi",duration:"2 months; four batches a year",description:"Only for women students, research scholars, teachers and social activists aged 21–40 from non-Tier-I cities and rural India. Reported benefits include a ₹20,000 monthly stipend, accommodation and travel support. Exposure to policy work on women and child welfare.",link:"https://wcd.intern.nic.in",status:"Windows open on the 1st–10th of the month, two months before a batch (the Dec 2026 window has just closed). The next window is expected 1–10 Mar 2027 for the May–June batch.",girlsOnly:true,verified:true,lastVerified:"2026-12-12",deadline:"2027-03-10",dlNote:"expected"},
+ {id:"i12",title:"Cisco Women Internship Program (CWIP)",audience:"College students",category:"Technology",provider:"Cisco",location:"Cisco Bangalore office",region:"Bengaluru",duration:"2 months (usually May–June)",description:"For female engineering students in their 4th semester, from any branch, with no active backlogs. Project work and mentorship. Selection usually runs through participating colleges' placement cells.",link:"https://www.foundit.in/career-advice/cisco-women-internship-program-apply/",status:"Link is a third-party guide. Confirm with your placement cell and Cisco's careers page.",girlsOnly:true,verified:true,lastVerified:"2026-12-12",deadline:null,dlLabel:"check"},
+ {id:"i13",title:"Juniper Networks WeTech Scholarship & Internship (India)",audience:"College students",category:"Technology",provider:"Juniper Networks with the Institute of International Education (IIE)",location:"India (see programme page)",region:"Across India",duration:"Scholarship plus internship; see programme page",description:"For young women preparing for careers in ICT who show community engagement and a wish to make a difference for women in ICT in India.",link:"https://www.iie.org/programs/wetech/stem-scholarships-for-women/juniper-networks-scholarship-and-internship/india",status:"Applications have run in a short window around July–August; check the page for the current year.",girlsOnly:true,verified:true,lastVerified:"2026-12-11",deadline:null,dlLabel:"check"},
+ {id:"i14",title:"Women Engineers Program (TalentSprint, supported by Google)",audience:"College students",category:"Technology",provider:"TalentSprint, supported by Google",location:"Check programme page",region:"Across India",duration:"Check programme page",description:"A programme for women engineering students (formerly the Women Techmakers Engineering Fellows Program) that builds technical and interview skills for careers in tech.",link:"https://we.talentsprint.com/applications",status:"Check the page for the current batch and eligibility.",girlsOnly:true,verified:true,lastVerified:"2026-12-11",deadline:null,dlLabel:"check"},
+ {id:"i15",title:"Microsoft Codess",audience:"College students",category:"Technology",provider:"Microsoft India",location:"Events and mentoring; see Microsoft's pages",region:"Across India",duration:"Event-based, not a fixed internship",description:"Networking and mentoring events for women engineering students and coders, run with Microsoft employees. A community and pathway into tech roles rather than a guaranteed internship; eligibility varies by year.",link:"https://blogs.microsoft.com/jobs/landing-a-job-in-tech-becomes-that-much-easier-with-codess/",status:"Check Microsoft's careers pages for current events.",girlsOnly:true,verified:true,lastVerified:"2026-12-11",deadline:null,dlLabel:"check"},
+ {id:"i16",title:"Naan Mudhalvan Internship Programme",audience:"College students",category:"Multiple sectors",provider:"Government of Tamil Nadu – Naan Mudhalvan",location:"Tamil Nadu and across India (see each listing)",region:"Tamil Nadu",duration:"Varies by listing",description:"Connects students and fresh graduates with companies across Tamil Nadu and India. Browse industry-aligned internships on the official portal; each listing shows its own eligibility and duration.",link:"https://naanmudhalvan.tn.gov.in/internships",status:"Listings are updated on the portal; check each posting for its own dates.",girlsOnly:false,verified:true,lastVerified:"2026-12-12",deadline:null,dlLabel:"rolling"},
+ {id:"i17",title:"NITI Aayog Internship Scheme",audience:"College students",category:"Policy & governance",provider:"NITI Aayog, Government of India",location:"New Delhi (on-site)",region:"New Delhi",duration:"6 weeks to 6 months",description:"Unpaid internship for undergraduate students (who have completed at least two years), postgraduate students and research scholars, working with NITI's divisions on policy research. A certificate is issued on completion. Apply online only; no stipend, travel or accommodation is provided.",link:"https://www.niti.gov.in/internship",status:"Applications are accepted online only, from the 1st to the 10th of each month. The next window is 1–10 Jan 2027 if the pattern continues.",girlsOnly:false,verified:true,lastVerified:"2026-12-12",deadline:"2027-01-10",dlNote:"expected"},
+ {id:"i18",title:"Digital India BHASHINI Internship 2026",audience:"College students",category:"Technology & language AI",provider:"Digital India BHASHINI Division, MeitY, Government of India",duration:"See the official notification",description:"30 internship positions across 11 domains, for technical and non-technical students enrolled at recognised Indian universities. Monthly stipend of ₹20,000. Sponsorship from your institution is mandatory.",link:"https://bhashini.gov.in",status:"Applications close 15 Dec 2026 (reported). Confirm on the official BHASHINI site.",location:"See notification (Digital India BHASHINI Division, MeitY)",girlsOnly:false,lastVerified:"2026-12-13",region:"Across India",verified:true,deadline:"2026-12-15",dlNote:"reported"},
+ {id:"i19",title:"Bhumi Fellowship Program 2027",audience:"Recent graduates (age 20–30)",category:"Education & social impact",provider:"Bhumi",duration:"2 years, full-time",description:"A two-year full-time fellowship in teaching, EdTech and school transformation, for graduates (or final-year students) aged about 20–30. Monthly grant of ₹30,000 with health insurance. Fellows work in Chennai, Coimbatore, Trichy or Anaimalai. This is a fellowship, not a short internship.",link:"https://www.b4s.in/tnge/BHFP2",status:"Applications close 25 Dec 2026 (reported). Confirm on the application page.",location:"Chennai, Coimbatore, Trichy or Anaimalai (Tamil Nadu)",girlsOnly:false,lastVerified:"2026-12-13",region:"Tamil Nadu",verified:true,deadline:"2026-12-25",dlNote:"reported"},
+ {id:"i20",title:"JNCASR Summer Research Fellowship 2027",audience:"College students",category:"Science & engineering research",provider:"Jawaharlal Nehru Centre for Advanced Scientific Research (JNCASR)",duration:"2 continuous months between April and July 2027",description:"A research fellowship that places undergraduate and master's students in science, engineering, technology and medicine with a JNCASR scientist. Last published terms: ₹12,500 a month plus third AC train fare. A separate programme exists for students from the North East.",link:"https://www.jncasr.ac.in/fandeprogrammes",status:"SRFP-2027 applications are open. Sources give 15 Jan or 31 Jan 2027 as the last date; plan for 15 Jan and confirm on the JNCASR page.",location:"Bengaluru, Karnataka (JNCASR)",girlsOnly:false,lastVerified:"2026-12-13",region:"Bengaluru",verified:true,deadline:"2027-01-15",dlNote:"reported"}
+];
+
+/* Tamil / Hindi translations of listing text. d = description, s = status, m = amount (scholarships) or duration (internships), l = location. Titles and provider names stay in English. */
+const TR={
+s22:{ta:{d:"ITI மற்றும் டிப்ளோமா மாணவர்களுக்கு (10ஆம் வகுப்பில் குறைந்தது 50%) மற்றும் MBBS/BDS மாணவர்களுக்கு (10, 12ஆம் வகுப்பில் குறைந்தது 60%), எந்த ஆண்டிலும். 12ஆம் வகுப்பு பட்டியலிடப்பட்ட ஒன்பது இடங்களில் ஒன்றில் முடித்திருக்க வேண்டும்; அவற்றில் சென்னையும் அடங்கும். குடும்ப ஆண்டு வருமானம் ₹5 லட்சம் வரை.",s:"கடைசி தேதி 2 ஜன 2027 எனத் தெரிவிக்கப்பட்டுள்ளது. விண்ணப்பப் பக்கத்தில் உறுதிசெய்யவும்.",m:"ஓராண்டுக்கு ₹50,000 (ITI/டிப்ளோமா) அல்லது ₹1,00,000 (MBBS/BDS)"},hi:{d:"ITI और डिप्लोमा विद्यार्थियों (कक्षा 10 में कम से कम 50%) तथा MBBS/BDS विद्यार्थियों (कक्षा 10 और 12 में कम से कम 60%) के लिए, किसी भी वर्ष में। कक्षा 12 सूचीबद्ध नौ स्थानों में से किसी एक में पूरी की होनी चाहिए, जिनमें चेन्नई शामिल है। पारिवारिक वार्षिक आय ₹5 लाख तक।",s:"अंतिम तिथि 2 जनवरी 2027 बताई गई है। आवेदन पेज पर पुष्टि करें।",m:"एक वर्ष के लिए ₹50,000 (ITI/डिप्लोमा) या ₹1,00,000 (MBBS/BDS)"}},
+s23:{ta:{d:"டிரக் ஓட்டுநர்களின் மகள்கள் அல்லது பாதுகாப்பில் உள்ள மாணவிகளுக்கு; 11–12ஆம் வகுப்பு, 10ஆம் வகுப்புக்குப் பின் டிப்ளோமா, இளநிலை அல்லது முதுநிலைப் படிப்பில் உள்ளவர்கள். இந்தியா முழுவதிலிருந்தும் விண்ணப்பிக்கலாம்.",s:"கடைசி தேதி 15 டிச 2026 (இரண்டு நாட்களில்) எனத் தெரிவிக்கப்பட்டுள்ளது. விண்ணப்பப் பக்கத்தில் உறுதிசெய்யவும்.",m:"நிலையான தொகை ₹10,000"},hi:{d:"ट्रक ड्राइवरों की बेटियों या संरक्षित छात्राओं के लिए, जो कक्षा 11–12, कक्षा 10 के बाद डिप्लोमा, या स्नातक/स्नातकोत्तर में पढ़ रही हैं। पूरे भारत से आवेदन कर सकती हैं।",s:"अंतिम तिथि 15 दिसंबर 2026 (दो दिन में) बताई गई है। आवेदन पेज पर पुष्टि करें।",m:"निश्चित राशि ₹10,000"}},
+i18:{ta:{d:"இந்திய அங்கீகாரம் பெற்ற பல்கலைக்கழகங்களில் படிக்கும் தொழில்நுட்ப மற்றும் தொழில்நுட்பமற்ற மாணவர்களுக்கு 11 துறைகளில் 30 இன்டர்ன்ஷிப் இடங்கள். மாதம் ₹20,000 உதவித்தொகை. உங்கள் கல்வி நிறுவனத்தின் பரிந்துரை (ஸ்பான்சர்ஷிப்) கட்டாயம்.",s:"விண்ணப்பம் 15 டிச 2026 அன்று முடிகிறது (தகவல்). அதிகாரப்பூர்வ BHASHINI தளத்தில் உறுதிசெய்யவும்.",m:"அதிகாரப்பூர்வ அறிவிப்பைப் பார்க்கவும்",l:"அறிவிப்பைப் பார்க்கவும் (டிஜிட்டல் இந்தியா பாஷினி பிரிவு, MeitY)"},hi:{d:"मान्यता प्राप्त भारतीय विश्वविद्यालयों में पढ़ रहे तकनीकी और गैर-तकनीकी विद्यार्थियों के लिए 11 क्षेत्रों में 30 इंटर्नशिप पद। मासिक वजीफ़ा ₹20,000। आपके संस्थान की अनुशंसा (स्पॉन्सरशिप) अनिवार्य है।",s:"आवेदन 15 दिसंबर 2026 को बंद होंगे (सूचना के अनुसार)। आधिकारिक BHASHINI साइट पर पुष्टि करें।",m:"आधिकारिक अधिसूचना देखें",l:"अधिसूचना देखें (डिजिटल इंडिया भाषिणी प्रभाग, MeitY)"}},
+i19:{ta:{d:"கற்பித்தல், EdTech மற்றும் பள்ளி மாற்றப் பணிகளில் இரண்டு ஆண்டு முழுநேர ஃபெல்லோஷிப்; சுமார் 20–30 வயதுள்ள பட்டதாரிகள் (அல்லது இறுதியாண்டு மாணவர்கள்) விண்ணப்பிக்கலாம். மாதம் ₹30,000 மானியம், மருத்துவக் காப்பீடு. சென்னை, கோயம்புத்தூர், திருச்சி அல்லது ஆனைமலையில் பணி. இது குறுகிய கால இன்டர்ன்ஷிப் அல்ல, ஃபெல்லோஷிப்.",s:"விண்ணப்பம் 25 டிச 2026 அன்று முடிகிறது (தகவல்). விண்ணப்பப் பக்கத்தில் உறுதிசெய்யவும்.",m:"2 ஆண்டுகள், முழுநேரம்",l:"சென்னை, கோயம்புத்தூர், திருச்சி அல்லது ஆனைமலை (தமிழ்நாடு)"},hi:{d:"शिक्षण, EdTech और स्कूल परिवर्तन में दो वर्ष की पूर्णकालिक फ़ेलोशिप; लगभग 20–30 वर्ष के स्नातक (या अंतिम वर्ष के विद्यार्थी) आवेदन कर सकते हैं। मासिक अनुदान ₹30,000 और स्वास्थ्य बीमा। कार्यस्थल: चेन्नई, कोयंबटूर, त्रिची या आनैमलै। यह छोटी इंटर्नशिप नहीं, फ़ेलोशिप है।",s:"आवेदन 25 दिसंबर 2026 को बंद होंगे (सूचना के अनुसार)। आवेदन पेज पर पुष्टि करें।",m:"2 वर्ष, पूर्णकालिक",l:"चेन्नई, कोयंबटूर, त्रिची या आनैमलै (तमिलनाडु)"}},
+i20:{ta:{d:"அறிவியல், பொறியியல், தொழில்நுட்பம், மருத்துவத் துறைகளில் இளநிலை மற்றும் முதுநிலை மாணவர்களை JNCASR விஞ்ஞானியுடன் இணைக்கும் ஆராய்ச்சி ஃபெல்லோஷிப். கடைசியாக வெளியான விதிகள்: மாதம் ₹12,500 மற்றும் மூன்றாம் வகுப்பு ஏசி ரயில் கட்டணம். வடகிழக்குப் பகுதி மாணவர்களுக்குத் தனி திட்டம் உள்ளது.",s:"SRFP-2027 விண்ணப்பங்கள் திறந்துள்ளன. கடைசி தேதி 15 ஜன அல்லது 31 ஜன 2027 எனத் தகவல்கள் வேறுபடுகின்றன; 15 ஜன என்று திட்டமிட்டு JNCASR பக்கத்தில் உறுதிசெய்யவும்.",m:"ஏப்ரல்–ஜூலை 2027க்குள் தொடர்ந்து 2 மாதங்கள்",l:"பெங்களூரு, கர்நாடகா (JNCASR)"},hi:{d:"विज्ञान, इंजीनियरिंग, प्रौद्योगिकी और चिकित्सा के स्नातक व स्नातकोत्तर विद्यार्थियों को JNCASR के वैज्ञानिक के साथ जोड़ने वाली शोध फ़ेलोशिप। आख़िरी प्रकाशित शर्तें: ₹12,500 प्रति माह और तृतीय श्रेणी एसी रेल किराया। पूर्वोत्तर के विद्यार्थियों के लिए अलग कार्यक्रम है।",s:"SRFP-2027 के आवेदन खुले हैं। अंतिम तिथि 15 या 31 जनवरी 2027 बताई गई है; 15 जनवरी मानकर चलें और JNCASR पेज पर पुष्टि करें।",m:"अप्रैल–जुलाई 2027 के बीच लगातार 2 माह",l:"बेंगलुरु, कर्नाटक (JNCASR)"}},
+s18:{ta:{d:"AICTE ஒப்புதல் பெற்ற கல்வி நிறுவனத்தில் முழுநேர BBA, BCA அல்லது BMS முதலாம் ஆண்டில் சேர்ந்த மாணவிகளுக்கு. மாநில அளவில் 12ஆம் வகுப்பு மதிப்பெண் அடிப்படையில் தேர்வு; நுழைவுத் தேர்வு இல்லை. குடும்ப ஆண்டு வருமானம் ₹8 லட்சம் வரை; ஒரு குடும்பத்தில் அதிகபட்சம் இரு மகள்கள்; ஆதார் அவசியம். ஆண்டுக்கு சுமார் 3,110 உதவித்தொகைகள் (தமிழ்நாட்டுக்கு 156).",s:"இணையதளம் 15 அக் 2026 அன்று திறக்கப்பட்டது. முன்கூட்டியே விண்ணப்பிக்கவும்: கல்லூரி 31 ஜன 2027க்குள் சரிபார்க்க வேண்டும்; இணையதளம் 28 பிப் 2027 அன்று மூடப்படும் (Buddy4Study தகவல்; sarswati.aicte.gov.in இல் உறுதிசெய்யவும்).",m:"ஆண்டுக்கு ₹25,000, அதிகபட்சம் 3 ஆண்டுகள்"},hi:{d:"AICTE-स्वीकृत संस्थान में पूर्णकालिक BBA, BCA या BMS के प्रथम वर्ष में प्रवेश लेने वाली छात्राओं के लिए। चयन राज्यवार कक्षा 12 की मेरिट पर होता है; प्रवेश परीक्षा नहीं है। पारिवारिक वार्षिक आय ₹8 लाख तक; प्रति परिवार अधिकतम दो बेटियाँ; आधार अनिवार्य। हर साल लगभग 3,110 छात्रवृत्तियाँ (तमिलनाडु के लिए 156)।",s:"पोर्टल 15 अक्टूबर 2026 को खुला। जल्दी आवेदन करें: कॉलेज को 31 जनवरी 2027 तक सत्यापन करना है और पोर्टल 28 फरवरी 2027 को बंद होगा (Buddy4Study के अनुसार; sarswati.aicte.gov.in पर पुष्टि करें)।",m:"₹25,000 प्रति वर्ष, अधिकतम 3 वर्ष"}},
+s19:{ta:{d:"தகுதியுள்ள 21 மாநிலங்கள்/யூனியன் பிரதேசங்களில் உள்ள அரசுப் பள்ளி அல்லது கல்லூரியில் 10 மற்றும் 12ஆம் வகுப்பு முடித்து, 2026–27ல் அங்கீகரிக்கப்பட்ட இளநிலைப் பட்டம் அல்லது டிப்ளோமா (2–5 ஆண்டுகள்) முதலாம் ஆண்டில் சேர்ந்த மாணவிகளுக்கு. அசிம் பிரேம்ஜி பல்கலைக்கழக மாணவிகளும் ஏற்கனவே விப்ரோ உதவித்தொகை பெறுபவர்களும் தகுதியற்றவர்கள். விண்ணப்பக் கட்டணம் இல்லை.",s:"சுற்று 1 முடிந்துவிட்டது. சுற்று 2: 10–31 ஜன 2027. தகுதியான மாநிலங்களின் பட்டியலை அறக்கட்டளையின் இணையதளத்தில் சரிபார்த்து, அதிகாரப்பூர்வ தளத்தில் மட்டும் விண்ணப்பிக்கவும்.",m:"ஆண்டுக்கு ₹30,000 (மொத்தம் ₹1.5 லட்சம் வரை)"},hi:{d:"उन छात्राओं के लिए जिन्होंने 21 पात्र राज्यों/केंद्र शासित प्रदेशों में किसी सरकारी स्कूल या कॉलेज से कक्षा 10 और 12 पास की है और 2026–27 में मान्यता प्राप्त स्नातक डिग्री या डिप्लोमा (2–5 वर्ष) के प्रथम वर्ष में प्रवेश लिया है। अज़ीम प्रेमजी विश्वविद्यालय की छात्राएँ और विप्रो छात्रवृत्ति धारक पात्र नहीं हैं। कोई आवेदन शुल्क नहीं।",s:"राउंड 1 बंद हो चुका है। राउंड 2: 10–31 जनवरी 2027। पात्र राज्यों की सूची फ़ाउंडेशन की साइट पर देखें और केवल आधिकारिक साइट पर आवेदन करें।",m:"₹30,000 प्रति वर्ष (कुल ₹1.5 लाख तक)"}},
+s20:{ta:{d:"அங்கீகரிக்கப்பட்ட நிறுவனங்களில் 11–12ஆம் வகுப்பு அல்லது இளநிலை, டிப்ளோமா, ITI படிக்கும் மாணவர்களுக்கு; முந்தைய ஆண்டில் குறைந்தது 60% மதிப்பெண், குடும்ப வருமானம் ₹4 லட்சம் வரை. குறிப்பிட்ட உச்சவரம்புக்குள் கல்வி அல்லது படிப்புக் கட்டணத்தில் 80–100% வழங்கப்படும்.",s:"கடைசி தேதி 15 டிச 2026 எனத் தெரிவிக்கப்பட்டுள்ளது. விண்ணப்பப் பக்கத்தில் உறுதிசெய்யவும்.",m:"ஆண்டுக்கு ₹15,000 வரை (11–12ஆம் வகுப்பு) அல்லது ₹18,000 வரை (இளநிலை, டிப்ளோமா, ITI)"},hi:{d:"मान्यता प्राप्त संस्थानों में कक्षा 11–12 या स्नातक, डिप्लोमा, ITI में पढ़ रहे विद्यार्थियों के लिए; पिछले वर्ष में कम से कम 60% अंक और पारिवारिक आय ₹4 लाख तक। दी गई सीमा के भीतर ट्यूशन या कोर्स फ़ीस का 80–100% मिलता है।",s:"अंतिम तिथि 15 दिसंबर 2026 बताई गई है। आवेदन पेज पर पुष्टि करें।",m:"₹15,000 तक (कक्षा 11–12) या ₹18,000 तक (स्नातक, डिप्लोमा, ITI) प्रति वर्ष"}},
+s21:{ta:{d:"அங்கீகரிக்கப்பட்ட பள்ளிகளில் 11–12ஆம் வகுப்பு மாணவர்களுக்கும், TP அலுவலகம் உள்ள பகுதிகளில் உள்ள கல்லூரிகளின் இளநிலை மாணவர்களுக்கும். முந்தைய வகுப்பு அல்லது பருவத்தில் குறைந்தது 60%, குடும்ப வருமானம் ₹5 லட்சம் வரை. பெண்கள், மாற்றுத்திறனாளிகள், திருநங்கை விண்ணப்பதாரர்களுக்கு முன்னுரிமை.",s:"கடைசி தேதி 3 ஜன 2027 எனத் தெரிவிக்கப்பட்டுள்ளது. விண்ணப்பப் பக்கத்தில் உறுதிசெய்யவும்.",m:"நிலையான தொகை: ₹24,000 (11–12ஆம் வகுப்பு) அல்லது ₹30,000 (இளநிலை)"},hi:{d:"मान्यता प्राप्त स्कूलों में कक्षा 11–12 के विद्यार्थियों और TP कार्यालय वाले क्षेत्रों के कॉलेजों के स्नातक विद्यार्थियों के लिए। पिछली कक्षा या सेमेस्टर में कम से कम 60% अंक और पारिवारिक आय ₹5 लाख तक। लड़कियों, दिव्यांग और ट्रांसजेंडर आवेदकों को प्राथमिकता।",s:"अंतिम तिथि 3 जनवरी 2027 बताई गई है। आवेदन पेज पर पुष्टि करें।",m:"निश्चित राशि: ₹24,000 (कक्षा 11–12) या ₹30,000 (स्नातक)"}},
+s2:{ta:{d:"CBSE 10 ஆம் வகுப்பில் குறைந்தது 60% பெற்று, CBSE அங்கீகாரம் பெற்ற பள்ளியில் 11–12 ஆம் வகுப்பு தொடரும் ஒற்றைப் பெண் குழந்தைகளுக்கு. கல்விக் கட்டண நிபந்தனைகள் உண்டு (குறிப்பிடப்பட்ட உச்சவரம்பு: மாதம் ₹1,500).",s:"CBSE பொதுவாக இலையுதிர் காலத்தில் விண்ணப்பங்களைத் தொடங்கும் (2025 கடைசி தேதி 20 நவ 2025 வரை நீட்டிக்கப்பட்டது). தற்போதைய அறிவிப்புக்கு CBSE உதவித்தொகைப் பக்கத்தைப் பாருங்கள்.",m:"2 ஆண்டுகள் வரை மாதம் ₹500 முதல் ₹1,000 (ஆதாரங்கள் வேறுபடுகின்றன; CBSE அறிவிப்பைப் பாருங்கள்)"},
+ hi:{d:"उन एकल बालिकाओं के लिए जिन्होंने CBSE कक्षा X कम से कम 60% के साथ पास की और CBSE से संबद्ध स्कूल में कक्षा XI–XII में पढ़ रही हैं। ट्यूशन फीस की शर्तें लागू (बताई गई सीमा: ₹1,500 प्रति माह)।",s:"CBSE आमतौर पर पतझड़ में आवेदन खोलता है (2025 की अंतिम तिथि 20 नवंबर 2025 तक बढ़ाई गई थी)। वर्तमान सूचना के लिए CBSE छात्रवृत्ति पेज देखें।",m:"अधिकतम 2 वर्ष तक ₹500 से ₹1,000 प्रति माह (स्रोतों में अंतर; CBSE सूचना देखें)"}},
+s6:{ta:{d:"12 ஆம் வகுப்பு வாரியத் தேர்வில் 80-வது சதவீதத்திற்கு மேல் பெற்று, வழக்கமான கல்லூரி அல்லது பல்கலைக்கழகப் படிப்புகளில் படிக்கும், குடும்ப வருமானம் ₹4.5 லட்சம் வரை உள்ள மாணவர்களுக்கு. ஏறத்தாழ பாதி உதவித்தொகைகள் மாணவிகளுக்கு ஒதுக்கப்பட்டுள்ளன.",s:"2026–27 சாளரம் 1 ஜூன் 2026 அன்று தொடங்கியது; நீட்டிப்புகளுக்குப் பின் தெரிவிக்கப்பட்ட கடைசி தேதிகள் 31 அக் முதல் 31 டிச 2026 வரை. NSP-ஐப் பாருங்கள்.",m:"இளநிலையின் முதல் மூன்று ஆண்டுகளுக்கு ஆண்டுக்கு ₹12,000; 4–5 ஆம் ஆண்டு மற்றும் முதுநிலைக்கு ஆண்டுக்கு ₹20,000"},
+ hi:{d:"कक्षा 12 बोर्ड में 80वें पर्सेंटाइल से ऊपर, नियमित कॉलेज या विश्वविद्यालय पाठ्यक्रमों में पढ़ रहे और पारिवारिक आय ₹4.5 लाख तक वाले विद्यार्थियों के लिए। लगभग आधी छात्रवृत्तियाँ लड़कियों के लिए आरक्षित हैं।",s:"2026–27 की विंडो 1 जून 2026 को खुली; विस्तार के बाद बताई गई अंतिम तिथियाँ 31 अक्टूबर से 31 दिसंबर 2026 तक हैं। NSP देखें।",m:"UG के पहले तीन वर्ष ₹12,000 प्रति वर्ष; 4–5वें वर्ष और PG के लिए ₹20,000 प्रति वर्ष"}},
+s8:{ta:{d:"முதுநிலைப் படிப்பின் (முழுநேர, தொழில்முறை அல்லாத, வழக்கமான) முதலாம் ஆண்டில் சேர்ந்த ஒற்றைப் பெண் குழந்தைக்கு. சேர்க்கையின்போது 30 வயதுக்குக் குறைவாக இருக்க வேண்டும். ஆண்டுக்கு சுமார் 3,000 இடங்கள்.",s:"விண்ணப்பங்கள் பொதுவாக ஆகஸ்ட் முதல் நவம்பர் வரை NSP வழியாக நடைபெறும். 2026–27க்கு NSP-ஐப் பாருங்கள்.",m:"2 ஆண்டுகளுக்கு ஆண்டுக்கு ₹36,200 (திட்டத்தின்படி)"},
+ hi:{d:"नियमित, पूर्णकालिक, गैर-व्यावसायिक मास्टर्स कोर्स के प्रथम वर्ष में प्रवेश लेने वाली एकल बालिका के लिए। प्रवेश के समय आयु 30 वर्ष से कम होनी चाहिए। प्रति वर्ष लगभग 3,000 सीटें।",s:"आवेदन आमतौर पर लगभग अगस्त से नवंबर के बीच NSP पर चलते हैं। 2026–27 के लिए NSP देखें।",m:"2 वर्ष तक ₹36,200 प्रति वर्ष (योजना के अनुसार)"}},
+s10:{ta:{d:"தமிழ்நாட்டு அரசு அல்லது அரசு உதவி பெறும் பள்ளிகளில் 6–12 ஆம் வகுப்பு படித்து, தற்போது இளநிலைப் பட்டம், டிப்ளமோ அல்லது ஐடிஐ படிக்கும் மாணவிகளுக்கு. விண்ணப்பங்கள் உங்கள் கல்லூரி மற்றும் மாநில இணையதளம் வழியாகச் செல்லும்.",s:"தற்போதைய சுழற்சிக்கு இணையதளத்தையும் உங்கள் கல்லூரியையும் பாருங்கள்.",m:"மாதம் ₹1,000"},
+ hi:{d:"जिन लड़कियों ने कक्षा 6–12 तमिलनाडु के सरकारी या सहायता प्राप्त स्कूलों में पढ़ी और अब स्नातक, डिप्लोमा या ITI कर रही हैं। आवेदन आपके कॉलेज और राज्य पोर्टल के माध्यम से होते हैं।",s:"वर्तमान चक्र के लिए पोर्टल और अपना कॉलेज देखें।",m:"₹1,000 प्रति माह"}},
+s11:{ta:{d:"கடந்த மூன்று ஆண்டுகளில் நிதி நெருக்கடியை எதிர்கொண்ட 1 ஆம் வகுப்பு முதல் முதுநிலை வரை (டிப்ளமோ, ஐடிஐ, பாலிடெக்னிக் உட்பட) மாணவர்களுக்கான தகுதி மற்றும் தேவை அடிப்படையிலான உதவி. கடைசித் தேர்வில் குறைந்தது 55%, குடும்ப ஆண்டு வருமானம் ₹2.5 லட்சம் வரை.",s:"கடைசி தேதி 31 ஆகஸ்டிலிருந்து 31 அக்டோபருக்கும் பின்னர் 15 டிச 2026க்கும் நீட்டிக்கப்பட்டதாகத் தெரிவிக்கப்பட்டுள்ளது. அதிகாரப்பூர்வ இணையதளத்தில் உறுதிசெய்யவும்.",m:"படிப்பு நிலையைப் பொறுத்து ஆண்டுக்கு ₹15,000 முதல் ₹75,000 வரை"},
+ hi:{d:"कक्षा 1 से स्नातकोत्तर तक (डिप्लोमा, ITI और पॉलिटेक्निक सहित) के उन विद्यार्थियों के लिए मेरिट-कम-नीड सहायता जिन्होंने पिछले तीन वर्षों में आर्थिक संकट झेला है। पिछली परीक्षा में कम से कम 55% और पारिवारिक वार्षिक आय ₹2.5 लाख तक।",s:"अंतिम तिथि 31 अगस्त से 31 अक्टूबर और फिर 15 दिसंबर 2026 तक बढ़ाई गई बताई गई है। आधिकारिक पोर्टल पर पुष्टि करें।",m:"पढ़ाई के स्तर के अनुसार ₹15,000 से ₹75,000 प्रति वर्ष"}},
+s12:{ta:{d:"குறைந்த வருமானக் குடும்பங்களைச் சேர்ந்த, கணினி அறிவியல், IT அல்லது தொடர்புடைய பிரிவுகளில் B.E./B.Tech அல்லது ஒருங்கிணைந்த M.Tech முதலாம் ஆண்டு பயிலும் மாணவிகளுக்கு (குடும்ப ஆண்டு வருமானம் சுமார் ₹3 லட்சத்துக்குக் குறைவு எனத் தெரிவிக்கப்பட்டுள்ளது). பூட்கேம்ப், வழிகாட்டுதல், இரண்டாம் ஆண்டுக்குப் பின் Amazon-ல் ஊதியத்துடன் கூடிய எட்டு வார இன்டர்ன்ஷிப் வாய்ப்பு.",s:"சில பட்டியல்களில் கடைசி தேதி 31 டிச 2026 எனவும், மற்றொன்றில் 30 நவ 2026 எனவும் உள்ளது. அதிகாரப்பூர்வ பக்கத்தில் உறுதிசெய்யவும்.",m:"பட்டப் படிப்பு முடியும் வரை புதுப்பிக்கத்தக்க ஆண்டுக்கு ₹50,000, மடிக்கணினியுடன்"},
+ hi:{d:"कम आय वाले परिवारों की, कंप्यूटर साइंस, IT या संबंधित ब्रांच में B.E./B.Tech या इंटीग्रेटेड M.Tech के प्रथम वर्ष की छात्राओं के लिए (पारिवारिक वार्षिक आय लगभग ₹3 लाख से कम बताई गई है)। बूटकैंप, मेंटरशिप और दूसरे वर्ष के बाद Amazon में वेतनभोगी आठ सप्ताह की इंटर्नशिप का अवसर।",s:"कुछ लिस्टिंग में अंतिम तिथि 31 दिसंबर 2026 और एक में 30 नवंबर 2026 है। आधिकारिक पेज पर पुष्टि करें।",m:"डिग्री पूरी होने तक नवीकरणीय ₹50,000 प्रति वर्ष, लैपटॉप सहित"}},
+s13:{ta:{d:"12 ஆம் வகுப்பில் 75% அல்லது அதற்கு மேல் (அல்லது சமமான CGPA) பெற்று, குடும்ப ஆண்டு வருமானம் ₹6 லட்சத்துக்குக் குறைவாக உள்ள, தொழில்முறை இளநிலைப் படிப்பில் சேர்க்கை பெற்ற திறமையான மாணவிகளுக்கு. வழிகாட்டுதலும் வாழ்க்கைத் திறன் ஆதரவும் உண்டு. 2026–27க்கு சுமார் 500 புதிய மாணவிகள் தேர்வு செய்யப்படுவர்.",s:"2026–27க்கான கடைசி தேதிகளை ஆதாரங்கள் வெவ்வேறாகக் கூறுகின்றன (ஆகஸ்ட் முதல் டிசம்பர் வரை). தற்போதைய நிலைக்கு அதிகாரப்பூர்வ பக்கத்தைப் பாருங்கள்.",m:"தொழில்முறைப் பட்டப் படிப்பு முடியும் வரை ஆண்டுக்கு ₹1.5 லட்சம் (நிபந்தனைகளுக்கு உட்பட்டது)"},
+ hi:{d:"12वीं में 75% या अधिक (या समकक्ष CGPA) और पारिवारिक वार्षिक आय ₹6 लाख से कम वाली, किसी व्यावसायिक स्नातक पाठ्यक्रम में प्रवेश पा चुकी मेधावी छात्राओं के लिए। मेंटरिंग और जीवन-कौशल सहायता शामिल। 2026–27 में लगभग 500 नए स्कॉलर चुने जाते हैं।",s:"2026–27 की अंतिम तिथि पर स्रोत अलग-अलग बताते हैं (अगस्त से दिसंबर तक)। वर्तमान स्थिति के लिए आधिकारिक पेज देखें।",m:"व्यावसायिक डिग्री पूरी होने तक ₹1.5 लाख प्रति वर्ष (शर्तों के अधीन)"}},
+s16:{ta:{d:"தமிழ்நாட்டு அரசு அல்லது அரசு உதவி பெறும் பள்ளிகளில் 6–12 ஆம் வகுப்பு படித்து, தற்போது உயர்கல்வி பயிலும் மாணவர்களுக்கு. மாணவிகளுக்கான புதுமைப் பெண் திட்டத்தின் இணைத் திட்டம்.",s:"விண்ணப்பங்கள் மாநில இணையதளம் மற்றும் உங்கள் கல்லூரி வழியாகச் செல்லும். தற்போதைய சுழற்சிக்கு அதிகாரப்பூர்வ பக்கத்தைப் பாருங்கள்.",m:"மாதம் ₹1,000"},
+ hi:{d:"जिन लड़कों ने कक्षा 6–12 तमिलनाडु के सरकारी या सहायता प्राप्त स्कूलों में पढ़ी और अब उच्च शिक्षा कर रहे हैं। लड़कियों के लिए पुदुमै पेन्न योजना की सहयोगी योजना।",s:"आवेदन राज्य पोर्टल और आपके कॉलेज के माध्यम से होते हैं। वर्तमान चक्र के लिए आधिकारिक पेज देखें।",m:"₹1,000 प्रति माह"}},
+i1:{ta:{d:"9–12 ஆம் வகுப்பு மாணவர்களுக்கு. AI, தரவு அறிவியல், விண்வெளி, சைபர் பாதுகாப்பு போன்ற பாடங்களில் ஆன்லைன் படிப்புகள்; IIT Madras CODE மின்-சான்றிதழ் கிடைக்கும். மாணவர்கள் தங்கள் பள்ளி வழியாகப் பதிவு செய்கிறார்கள் (பள்ளிகளுக்குக் கட்டணம் இல்லை); ₹500 படிப்புக் கட்டணம் இருப்பதாகத் தெரிவிக்கப்பட்டுள்ளது. இது தொழில் அறிமுகத் திட்டம், இன்டர்ன்ஷிப் அல்ல.",s:"2027 ஜனவரி தொகுப்புக்கான பதிவுகள் 20 நவ 2026 அன்று தொடங்கின.",m:"8 வார ஆன்லைன் படிப்புகள்; ஆண்டுக்கு 4 தொகுப்புகள்",l:"இந்தியா முழுவதும் ஆன்லைனில் (IIT Madras, சென்னை)"},
+ hi:{d:"कक्षा IX–XII के विद्यार्थियों के लिए। AI, डेटा साइंस, एयरोस्पेस और साइबर सुरक्षा जैसे विषयों पर ऑनलाइन कोर्स, IIT Madras CODE ई-प्रमाणपत्र के साथ। विद्यार्थी अपने स्कूल के माध्यम से पंजीकरण करते हैं (स्कूलों के लिए कोई शुल्क नहीं); ₹500 कोर्स शुल्क बताया गया है। यह करियर-परिचय कार्यक्रम है, इंटर्नशिप नहीं।",s:"जनवरी 2027 बैच के लिए पंजीकरण 20 नवंबर 2026 को शुरू हुए।",m:"8 सप्ताह के ऑनलाइन कोर्स; साल में 4 बैच",l:"पूरे भारत में ऑनलाइन (IIT Madras, चेन्नई)"}},
+i2:{ta:{d:"மார்ச் 2026-ல் திருத்தப்பட்ட வழிகாட்டுதல்களின்படி, முழுநேரப் படிப்பிலோ வேலையிலோ இல்லாத 18–25 வயது இளைஞர்களுக்கு. மாத உதவித்தொகை ₹9,000 (அரசு ₹8,100, நிறுவனம் ₹900). முதன்மைக் கல்வி நிறுவனங்களின் பட்டதாரிகள், CA/MBA பெற்றவர்கள் தகுதியற்றவர்கள். ஆதார் தேவை. பதிவு இலவசம்.",s:"3-ஆம் சுற்று நடைபெறுகிறது; நிறுவனங்கள் தொடர்ச்சியாக இன்டர்ன்ஷிப்களை வெளியிடுகின்றன. அதிகாரப்பூர்வ இணையதளத்தில் மட்டும் பதிவு செய்யுங்கள்; கட்டணம் கேட்பவர்கள் மோசடியாளர்கள்.",m:"6 அல்லது 9 மாதங்கள்",l:"இந்தியா முழுவதும்; நகரம் நிறுவனத்தின் காலியிடத்தைப் பொறுத்தது"},
+ hi:{d:"पूर्णकालिक पढ़ाई या नौकरी में न रहने वाले 18–25 वर्ष के युवाओं के लिए, मार्च 2026 में संशोधित दिशानिर्देशों के अनुसार। मासिक वजीफ़ा ₹9,000 (सरकार से ₹8,100 और कंपनी से ₹900)। शीर्ष संस्थानों के स्नातक और CA/MBA धारक पात्र नहीं। आधार आवश्यक। पंजीकरण निःशुल्क।",s:"तीसरा राउंड चल रहा है; कंपनियाँ रोलिंग आधार पर इंटर्नशिप पोस्ट कर रही हैं। केवल आधिकारिक पोर्टल पर पंजीकरण करें; शुल्क माँगने वाला कोई भी धोखेबाज़ है।",m:"6 या 9 महीने",l:"पूरे भारत में; शहर कंपनी/प्रतिष्ठान की रिक्ति पर निर्भर"}},
+i4:{ta:{d:"6-ஆம் செமஸ்டரை முடித்த B.Tech மாணவர்களுக்கும் 1-ஆம் செமஸ்டரை முடித்த M.Tech மாணவர்களுக்கும் IIT Madras கோடைகால ஃபெலோஷிப் திட்டம் மூலம் நேரடி ஆராய்ச்சி இன்டர்ன்ஷிப். பிற கல்வி நிறுவன மாணவர்கள் CFTI MoU வழியாக விண்ணப்பிக்கலாம். 2026-க்கு மாதம் ₹15,000 உதவித்தொகை தெரிவிக்கப்பட்டது.",s:"விண்ணப்பங்கள் பொதுவாக பிப்ரவரி கடைசி வாரத்தில் முடிவடையும் (2026 கடைசி தேதி 2 மார்ச்).",m:"சுமார் 2 மாதங்கள் (கோடைகாலம்)",l:"சென்னை"},
+ hi:{d:"6वें सेमेस्टर पूरा कर चुके B.Tech और 1ला सेमेस्टर पूरा कर चुके M.Tech विद्यार्थियों के लिए IIT Madras समर फ़ेलोशिप प्रोग्राम के तहत ऑन-कैंपस शोध इंटर्नशिप। अन्य संस्थानों के विद्यार्थी CFTI MoU मार्ग से आवेदन कर सकते हैं। 2026 के लिए ₹15,000 प्रति माह वजीफ़ा बताया गया।",s:"आवेदन आमतौर पर फरवरी के अंतिम सप्ताह में बंद होते हैं (2026 की अंतिम तिथि 2 मार्च थी)।",m:"लगभग 2 महीने (गर्मियों में)",l:"चेन्नई"}},
+i5:{ta:{d:"IIT Madras B.Tech மாணவர்களுக்கு 6-ஆம் செமஸ்டரில் ஜனவரி 2027 முதல் தொடங்கும் ஆறு மாத தொழில்துறை இன்டர்ன்ஷிப். பிற கல்லூரி மாணவர்களுக்குத் திறக்கப்படவில்லை.",s:"ஜனவரி 2027-ல் தொடங்குகிறது; IIT Madras மாணவர்களுக்கு மட்டும்.",m:"6 மாதங்கள்; முதல் தொகுப்பு ஜனவரி 2027-ல் தொடங்குகிறது",l:"சென்னை"},
+ hi:{d:"IIT Madras के B.Tech विद्यार्थियों के लिए 6वें सेमेस्टर में छह महीने की उद्योग इंटर्नशिप, जनवरी 2027 से शुरू। अन्य कॉलेजों के विद्यार्थियों के लिए नहीं।",s:"जनवरी 2027 में शुरू; केवल IIT Madras विद्यार्थियों के लिए।",m:"6 महीने; पहला बैच जनवरी 2027 से",l:"चेन्नई"}},
+i6:{ta:{d:"அரசு அமைப்புகள், பொது நிறுவனங்கள் மற்றும் நிறுவனங்களின் இன்டர்ன்ஷிப்களைத் தேடலாம். ஒவ்வொரு பட்டியலிலும் படிப்பு, ஆண்டு, திறன், இடம், காலம், உதவித்தொகை தேவைகள் குறிப்பிடப்படும். மாணவர் பதிவு இலவசம்.",s:"பட்டியல்கள் ஆண்டு முழுவதும் வெளியிடப்படும்; ஒவ்வொன்றிலும் தகுதி, காலம், உதவித்தொகை காட்டப்படும்.",m:"குறுகிய வாராந்திரப் பணிகள் முதல் செமஸ்டர் இன்டர்ன்ஷிப் வரை",l:"இந்தியா முழுவதும்; ஒவ்வொரு பட்டியலிலும் நகரமும் பணி முறையும் காட்டப்படும் (சென்னைக்கு வடிகட்டவும்)"},
+ hi:{d:"सरकारी निकायों, सार्वजनिक संगठनों और कंपनियों की इंटर्नशिप खोजें। हर लिस्टिंग में अपने पाठ्यक्रम, वर्ष, कौशल, स्थान, अवधि और वजीफ़े की शर्तें होती हैं। विद्यार्थी पंजीकरण निःशुल्क है।",s:"लिस्टिंग साल भर पोस्ट होती हैं; हर एक में अपनी पात्रता, अवधि और वजीफ़ा दिखता है।",m:"छोटे साप्ताहिक प्लेसमेंट से लेकर सेमेस्टर इंटर्नशिप तक",l:"पूरे भारत में; हर लिस्टिंग में शहर और कार्य-मोड दिखता है (चेन्नई के लिए फ़िल्टर करें)"}},
+i7:{ta:{d:"நகர்ப்புற உள்ளாட்சி அமைப்புகள் மற்றும் ஸ்மார்ட் சிட்டிகளில் இன்டர்ன்ஷிப். டிப்ளமோ, பட்டம் அல்லது முதுநிலைப் படிப்பை முடித்து, முடிவு வந்து சுமார் 36 மாதங்களுக்குள் உள்ள இந்தியக் குடிமக்களுக்கு. தற்போது படிப்பவர்கள் பொதுவாகத் தகுதியற்றவர்கள். உதவித்தொகை வழங்குபவரைப் பொறுத்தது; சில ஊதியமற்றவை.",s:"AICTE இன்டர்ன்ஷிப் இணையதளத்தில் பட்டியல்கள் ஆண்டு முழுவதும் வெளியிடப்படும்.",m:"8 வாரங்கள் முதல் 1 ஆண்டு வரை",l:"இந்தியா முழுவதும் பங்கேற்கும் நகர்ப்புற உள்ளாட்சி அமைப்புகள்/ஸ்மார்ட் சிட்டிகளில்; நகரம் ஒவ்வொரு பதிவிலும் குறிப்பிடப்படும் (சென்னை பட்டியல்களைப் பாருங்கள்)"},
+ hi:{d:"शहरी स्थानीय निकायों और स्मार्ट सिटीज़ के साथ इंटर्नशिप। उन भारतीय नागरिकों के लिए जिन्होंने डिप्लोमा, डिग्री या स्नातकोत्तर पूरा किया है और परिणाम के लगभग 36 महीनों के भीतर हैं। वर्तमान विद्यार्थी आमतौर पर पात्र नहीं। वजीफ़ा मेज़बान पर निर्भर; कुछ अवैतनिक हैं।",s:"AICTE इंटर्नशिप पोर्टल पर लिस्टिंग साल भर पोस्ट होती हैं।",m:"8 सप्ताह से 1 वर्ष",l:"पूरे भारत में भाग लेने वाले शहरी स्थानीय निकायों/स्मार्ट सिटीज़ में; शहर हर पोस्टिंग में दिया है (चेन्नई की लिस्टिंग देखें)"}},
+i8:{ta:{d:"5-ஆம் செமஸ்டர் அல்லது 3-ஆம் ஆண்டு முதல், வழக்கமான வளாகப் படிப்பில் குறைந்தது 60% அல்லது CGPA 6.32 பெற்ற (அல்லது கடந்த 6 மாதங்களில் முடித்த) இந்திய UG, PG, PhD மாணவர்களுக்கு. ஊதியமற்றது; தங்குமிடம், போக்குவரத்து இல்லை. இடங்கள் முதலில் வருபவருக்கு முதலில்.",s:"ஆண்டுக்கு சில முறை சாளரம் திறக்கும் (2026-ல்: 2 பிப் மற்றும் 3 ஆக). அடுத்த சாளரத்துக்கு இணையதளத்தைக் கவனியுங்கள்.",m:"15–45 நாட்கள்",l:"பெங்களூரு, கர்நாடகா (URSC வளாகம்)"},
+ hi:{d:"5वें सेमेस्टर या तीसरे वर्ष से आगे के भारतीय UG, PG और PhD विद्यार्थियों के लिए जो नियमित ऑन-कैंपस कोर्स में कम से कम 60% या CGPA 6.32 के साथ हैं, या पिछले 6 महीनों में पूरा कर चुके हैं। अवैतनिक; आवास या परिवहन नहीं। स्लॉट पहले आओ-पहले पाओ।",s:"साल में कुछ बार विंडो खुलती है (2026 में: 2 फ़रवरी और 3 अगस्त)। अगली विंडो के लिए पोर्टल देखते रहें।",m:"15–45 दिन",l:"बेंगलुरु, कर्नाटक (URSC परिसर)"}},
+i9:{ta:{d:"குறைந்தது 60% அல்லது CGPA 6.32 உள்ள UG, PG, PhD மாணவர்களுக்கு. திட்ட இருப்பைப் பொறுத்து ISTRAC பெங்களூரு, லக்னோ அல்லது ஸ்ரீவிஜயபுரத்தில் நேரடி இன்டர்ன்ஷிப்.",s:"ISTRAC மாணவர் இன்டர்ன்ஷிப் பக்கத்தில் விண்ணப்பிக்கவும்; தற்போதைய சாளரத்துக்கு அதைப் பாருங்கள்.",m:"45 நாட்கள் வரை",l:"பெங்களூரு, கர்நாடகா; லக்னோ மற்றும் ஸ்ரீவிஜயபுரத்திலும் குறைந்த இடங்கள்"},
+ hi:{d:"कम से कम 60% या CGPA 6.32 वाले UG, PG और PhD विद्यार्थियों के लिए। परियोजना उपलब्धता के अनुसार ISTRAC बेंगलुरु, लखनऊ या श्री विजयपुरम में ऑफ़लाइन इंटर्नशिप।",s:"ISTRAC की छात्र इंटर्नशिप पेज पर आवेदन करें; वर्तमान विंडो के लिए वही देखें।",m:"अधिकतम 45 दिन",l:"बेंगलुरु, कर्नाटक; लखनऊ और श्री विजयपुरम में भी सीमित सीटें"}},
+i10:{ta:{d:"மென்பொருள், AI, சைபர் பாதுகாப்பு, மின்-ஆளுமை போன்ற தகுந்த IT துறைகளில் UG, PG மாணவர்களுக்கு ஊதியத்துடன் கூடிய இன்டர்ன்ஷிப். ஒரு தொகுப்பில் சுமார் 30 இன்டர்ன்கள். உதவித்தொகைத் தொகை நிர்ணயிக்கப்படவில்லை; கல்லூரியின் தடையின்மைச் சான்றிதழ் தேவைப்படலாம்.",s:"2026–27 குளிர்காலத் தொகுப்புக்கான விண்ணப்பங்கள் 20 நவ முதல் 20 டிச 2026 வரை திறந்துள்ளன.",m:"6 மாதங்கள் (குளிர்காலத் தொகுப்பு: ஜனவரி–ஜூன் 2027)",l:"புது டெல்லி (NICSI அலுவலகம்; தற்போதைய அறிவிப்பில் பணியிடத்தை உறுதிசெய்யவும்)"},
+ hi:{d:"सॉफ़्टवेयर, AI, साइबर सुरक्षा और ई-गवर्नेंस जैसे IT क्षेत्रों में UG और PG विद्यार्थियों के लिए वेतनभोगी इंटर्नशिप। प्रति बैच लगभग 30 इंटर्न। योजना में वजीफ़े की राशि तय नहीं है, और कॉलेज से अनापत्ति प्रमाणपत्र (NOC) की आवश्यकता हो सकती है।",s:"शीतकालीन 2026–27 बैच के आवेदन 20 नवंबर से 20 दिसंबर 2026 तक खुले हैं।",m:"6 महीने (शीतकालीन बैच: जनवरी–जून 2027)",l:"नई दिल्ली (NICSI कार्यालय; वर्तमान सूचना में कार्यस्थल की पुष्टि करें)"}},
+i11:{ta:{d:"அடுக்கு-I அல்லாத நகரங்கள் மற்றும் கிராமப்புற இந்தியாவைச் சேர்ந்த 21–40 வயது பெண் மாணவர்கள், ஆய்வு மாணவர்கள், ஆசிரியர்கள், சமூக ஆர்வலர்களுக்கு மட்டும். மாதம் ₹20,000 உதவித்தொகை, தங்குமிடம், பயண உதவி கிடைக்கும் எனத் தெரிவிக்கப்பட்டுள்ளது. பெண்கள் மற்றும் குழந்தைகள் நலக் கொள்கைப் பணி அனுபவம்.",s:"தொகுப்புக்கு இரண்டு மாதங்கள் முன்பு, மாதத்தின் 1–10 தேதிகளில் சாளரம் திறக்கும் (டிசம்பர் 2026 சாளரம் இப்போதுதான் முடிந்தது). அடுத்த சாளரம் மே–ஜூன் தொகுப்புக்கு 1–10 மார் 2027 என எதிர்பார்க்கப்படுகிறது.",m:"2 மாதங்கள்; ஆண்டுக்கு நான்கு தொகுப்புகள்",l:"புது டெல்லி (பெண்கள் மற்றும் குழந்தைகள் மேம்பாட்டு அமைச்சகம்)"},
+ hi:{d:"केवल महिला विद्यार्थियों, शोधार्थियों, शिक्षकों और सामाजिक कार्यकर्ताओं (21–40 वर्ष) के लिए, जो गैर-टियर-I शहरों और ग्रामीण भारत से हों। बताए गए लाभों में ₹20,000 मासिक वजीफ़ा, आवास और यात्रा सहायता शामिल हैं। महिला एवं बाल कल्याण नीति कार्य का अनुभव।",s:"विंडो महीने की 1–10 तारीख़ को, बैच से दो महीने पहले खुलती है (दिसंबर 2026 की विंडो अभी बंद हुई है)। अगली विंडो मई–जून बैच के लिए 1–10 मार्च 2027 अपेक्षित है।",m:"2 महीने; साल में चार बैच",l:"नई दिल्ली (महिला एवं बाल विकास मंत्रालय)"}},
+i12:{ta:{d:"எந்தப் பிரிவிலும் 4-ஆம் செமஸ்டரில் உள்ள, நிலுவைத் தேர்வுகள் இல்லாத பொறியியல் மாணவிகளுக்கு. திட்டப் பணியும் வழிகாட்டுதலும். தேர்வு பொதுவாக பங்கேற்கும் கல்லூரிகளின் வேலைவாய்ப்புப் பிரிவு வழியாக நடைபெறும்.",s:"இணைப்பு மூன்றாம் தரப்பு வழிகாட்டி. உங்கள் வேலைவாய்ப்புப் பிரிவிடமும் Cisco கேரியர்ஸ் பக்கத்திலும் உறுதிசெய்யுங்கள்.",m:"2 மாதங்கள் (பொதுவாக மே–ஜூன்)",l:"Cisco பெங்களூரு அலுவலகம்"},
+ hi:{d:"किसी भी ब्रांच की 4थे सेमेस्टर की इंजीनियरिंग छात्राओं के लिए, जिनका कोई बैकलॉग न हो। प्रोजेक्ट कार्य और मेंटरशिप। चयन आमतौर पर भाग लेने वाले कॉलेजों के प्लेसमेंट सेल के माध्यम से होता है।",s:"लिंक तृतीय-पक्ष गाइड का है। अपने प्लेसमेंट सेल और Cisco के करियर पेज पर पुष्टि करें।",m:"2 महीने (आमतौर पर मई–जून)",l:"Cisco बेंगलुरु कार्यालय"}},
+i13:{ta:{d:"ICT துறையில் தொழில் வாழ்க்கைக்குத் தயாராகும், சமூக ஈடுபாடு கொண்ட, இந்தியாவில் ICT துறையில் பெண்களுக்காக மாற்றம் கொண்டுவர விரும்பும் இளம் பெண்களுக்கு.",s:"விண்ணப்பங்கள் ஜூலை–ஆகஸ்ட் அளவில் குறுகிய சாளரத்தில் நடந்துள்ளன; தற்போதைய ஆண்டுக்கு பக்கத்தைப் பாருங்கள்.",m:"உதவித்தொகையும் இன்டர்ன்ஷிப்பும்; திட்டப் பக்கத்தைப் பாருங்கள்",l:"இந்தியா (திட்டப் பக்கத்தைப் பாருங்கள்)"},
+ hi:{d:"ICT में करियर की तैयारी कर रही, सामुदायिक सहभागिता दिखाने वाली और भारत में ICT में महिलाओं के लिए बदलाव लाने की इच्छुक युवा महिलाओं के लिए।",s:"आवेदन लगभग जुलाई–अगस्त की छोटी विंडो में चले हैं; वर्तमान वर्ष के लिए पेज देखें।",m:"छात्रवृत्ति के साथ इंटर्नशिप; कार्यक्रम पेज देखें",l:"भारत (कार्यक्रम पेज देखें)"}},
+i14:{ta:{d:"பொறியியல் மாணவிகளுக்கான திட்டம் (முன்பு Women Techmakers Engineering Fellows Program), தொழில்நுட்பத் துறை வாழ்க்கைக்கான தொழில்நுட்ப மற்றும் நேர்காணல் திறன்களை வளர்க்கிறது.",s:"தற்போதைய தொகுப்பு மற்றும் தகுதிக்கு பக்கத்தைப் பாருங்கள்.",m:"திட்டப் பக்கத்தைப் பாருங்கள்",l:"திட்டப் பக்கத்தைப் பாருங்கள்"},
+ hi:{d:"इंजीनियरिंग छात्राओं के लिए कार्यक्रम (पहले Women Techmakers Engineering Fellows Program), जो टेक करियर के लिए तकनीकी और इंटरव्यू कौशल बनाता है।",s:"वर्तमान बैच और पात्रता के लिए पेज देखें।",m:"कार्यक्रम पेज देखें",l:"कार्यक्रम पेज देखें"}},
+i15:{ta:{d:"Microsoft ஊழியர்களுடன் நடத்தப்படும் பெண் பொறியியல் மாணவிகள் மற்றும் கோடர்களுக்கான நெட்வொர்க்கிங் மற்றும் வழிகாட்டல் நிகழ்வுகள். உத்தரவாத இன்டர்ன்ஷிப் அல்ல; தொழில்நுட்பப் பணிகளுக்கான சமூகமும் பாதையும். தகுதி ஆண்டுதோறும் மாறும்.",s:"தற்போதைய நிகழ்வுகளுக்கு Microsoft கேரியர்ஸ் பக்கங்களைப் பாருங்கள்.",m:"நிகழ்வு அடிப்படையிலானது, நிலையான இன்டர்ன்ஷிப் அல்ல",l:"நிகழ்வுகள் மற்றும் வழிகாட்டல்; Microsoft பக்கங்களைப் பாருங்கள்"},
+ hi:{d:"Microsoft कर्मचारियों के साथ चलने वाले, महिला इंजीनियरिंग विद्यार्थियों और कोडर्स के लिए नेटवर्किंग और मेंटरिंग कार्यक्रम। यह गारंटीड इंटर्नशिप नहीं, बल्कि टेक भूमिकाओं का समुदाय और रास्ता है; पात्रता वर्ष के अनुसार बदलती है।",s:"वर्तमान कार्यक्रमों के लिए Microsoft के करियर पेज देखें।",m:"इवेंट-आधारित, निश्चित इंटर्नशिप नहीं",l:"इवेंट और मेंटरिंग; Microsoft के पेज देखें"}},
+i16:{ta:{d:"மாணவர்களையும் புதிய பட்டதாரிகளையும் தமிழ்நாடு மற்றும் இந்தியா முழுவதும் உள்ள நிறுவனங்களுடன் இணைக்கிறது. தொழில்துறைக்கேற்ற இன்டர்ன்ஷிப்களை அதிகாரப்பூர்வ இணையதளத்தில் பாருங்கள்; ஒவ்வொரு பட்டியலிலும் அதற்கான தகுதியும் காலமும் இருக்கும்.",s:"பட்டியல்கள் இணையதளத்தில் புதுப்பிக்கப்படும்; ஒவ்வொரு பதிவிலும் அதற்கான தேதிகளைப் பாருங்கள்.",m:"பட்டியலைப் பொறுத்து மாறும்",l:"தமிழ்நாடு மற்றும் இந்தியா முழுவதும் (ஒவ்வொரு பட்டியலையும் பாருங்கள்)"},
+ hi:{d:"विद्यार्थियों और नए स्नातकों को तमिलनाडु और पूरे भारत की कंपनियों से जोड़ता है। आधिकारिक पोर्टल पर उद्योग-अनुरूप इंटर्नशिप देखें; हर लिस्टिंग में अपनी पात्रता और अवधि दी होती है।",s:"लिस्टिंग पोर्टल पर अपडेट होती हैं; हर पोस्टिंग की अपनी तिथियाँ देखें।",m:"लिस्टिंग के अनुसार अलग-अलग",l:"तमिलनाडु और पूरे भारत में (हर लिस्टिंग देखें)"}},
+i17:{ta:{d:"இளநிலை மாணவர்கள் (குறைந்தது இரண்டு ஆண்டுகள் முடித்தவர்கள்), முதுநிலை மாணவர்கள் மற்றும் ஆய்வு மாணவர்களுக்கான ஊதியமற்ற இன்டர்ன்ஷிப்; NITI-யின் பிரிவுகளுடன் கொள்கை ஆய்வுப் பணி. முடிவில் சான்றிதழ் வழங்கப்படும். ஆன்லைனில் மட்டுமே விண்ணப்பிக்கலாம்; உதவித்தொகை, பயணப்படி, தங்குமிடம் இல்லை.",s:"விண்ணப்பங்கள் ஒவ்வொரு மாதமும் 1 முதல் 10 ஆம் தேதி வரை ஆன்லைனில் மட்டும் ஏற்கப்படும். இந்த நடைமுறை தொடர்ந்தால் அடுத்த சாளரம் 1–10 ஜன 2027.",m:"6 வாரங்கள் முதல் 6 மாதங்கள் வரை",l:"புது டெல்லி (நேரடிப் பணி)"},
+ hi:{d:"स्नातक विद्यार्थियों (जिन्होंने कम से कम दो वर्ष पूरे किए हों), स्नातकोत्तर विद्यार्थियों और शोधार्थियों के लिए अवैतनिक इंटर्नशिप; NITI के विभागों के साथ नीति शोध कार्य। पूर्ण होने पर प्रमाणपत्र मिलता है। आवेदन केवल ऑनलाइन; वजीफ़ा, यात्रा या आवास नहीं।",s:"आवेदन केवल ऑनलाइन, हर महीने की 1 से 10 तारीख़ तक स्वीकार होते हैं। यदि यही क्रम जारी रहा तो अगली विंडो 1–10 जनवरी 2027 है।",m:"6 सप्ताह से 6 महीने",l:"नई दिल्ली (ऑन-साइट)"}}
+};
+
+const T={
+en:{nav_home:"Home",nav_sch:"Scholarships",nav_int:"Internships",nav_skills:"Skills",nav_dash:"My Dashboard",nav_prof:"Profile",nav_about:"About & Privacy",h_title:"Your Dreams. Your Opportunities. Your Future.",h_sub:"SheRise brings scholarships, internships and learning resources for girls and students together in one place, always linking to the official source.",h_cta1:"Find Scholarships",h_cta2:"Find Internships",h_feat:"Everything You Need to Rise",t_sch:"Scholarship Opportunities 🎓",d_sch:"Find school-level and college-level financial support.",t_int:"Internship Opportunities 💼",d_int:"School career exposure, post-Class-12 and college internships, with a city filter.",notice:"Details change every year. Always confirm eligibility, amounts and deadlines on the official page before applying. SheRise is not affiliated with any provider."},
+ta:{nav_home:"முகப்பு",nav_sch:"உதவித்தொகைகள்",nav_int:"இன்டர்ன்ஷிப்கள்",nav_skills:"திறன்கள்",nav_dash:"என் டாஷ்போர்டு",nav_prof:"சுயவிவரம்",nav_about:"பற்றி & தனியுரிமை",h_title:"உங்கள் கனவுகள். உங்கள் வாய்ப்புகள். உங்கள் எதிர்காலம்.",h_sub:"பெண்கள் மற்றும் மாணவர்களுக்கான உதவித்தொகைகள், இன்டர்ன்ஷிப்கள் மற்றும் கற்றல் வளங்கள் ஒரே இடத்தில், அதிகாரப்பூர்வ இணைப்புகளுடன்.",h_cta1:"உதவித்தொகைகளைத் தேடுங்கள்",h_cta2:"இன்டர்ன்ஷிப்களைத் தேடுங்கள்",h_feat:"முன்னேற உங்களுக்குத் தேவையான அனைத்தும்",t_sch:"உதவித்தொகை வாய்ப்புகள் 🎓",d_sch:"பள்ளி மற்றும் கல்லூரி நிதி உதவிகளைக் கண்டறியுங்கள்.",t_int:"இன்டர்ன்ஷிப் வாய்ப்புகள் 💼",d_int:"பள்ளி, 12-ஆம் வகுப்புக்குப் பின் மற்றும் கல்லூரி இன்டர்ன்ஷிப்கள், நகர வடிகட்டியுடன்.",notice:"விவரங்கள் ஆண்டுதோறும் மாறும். விண்ணப்பிக்கும் முன் தகுதி, தொகை, கடைசி தேதியை அதிகாரப்பூர்வ பக்கத்தில் உறுதிசெய்யவும்."},
+hi:{nav_home:"होम",nav_sch:"छात्रवृत्तियाँ",nav_int:"इंटर्नशिप",nav_skills:"कौशल",nav_dash:"मेरा डैशबोर्ड",nav_prof:"प्रोफ़ाइल",nav_about:"परिचय व गोपनीयता",h_title:"आपके सपने। आपके अवसर। आपका भविष्य।",h_sub:"लड़कियों और विद्यार्थियों के लिए छात्रवृत्तियाँ, इंटर्नशिप और सीखने के संसाधन एक जगह, आधिकारिक स्रोत के लिंक सहित।",h_cta1:"छात्रवृत्तियाँ खोजें",h_cta2:"इंटर्नशिप खोजें",h_feat:"आगे बढ़ने के लिए सब कुछ",t_sch:"छात्रवृत्ति के अवसर 🎓",d_sch:"स्कूल और कॉलेज स्तर की आर्थिक सहायता खोजें।",t_int:"इंटर्नशिप के अवसर 💼",d_int:"स्कूल, 12वीं के बाद और कॉलेज की इंटर्नशिप, शहर फ़िल्टर के साथ।",notice:"विवरण हर साल बदलते हैं। आवेदन से पहले पात्रता, राशि और अंतिम तिथि आधिकारिक पेज पर जाँचें।"}
+};
+/* Skills: [icon+name, description, tag, link] with ta/hi for name and description */
+const SKILLS=[
+ {t:"💻 Web Development",d:"Learn HTML, CSS and JavaScript.",tag:"Beginner",l:"https://developer.mozilla.org/en-US/docs/Learn",ta:["💻 இணைய மேம்பாடு","HTML, CSS, JavaScript கற்றுக்கொள்ளுங்கள்."],hi:["💻 वेब डेवलपमेंट","HTML, CSS और JavaScript सीखें।"]},
+ {t:"🐍 Python Programming",d:"Programming fundamentals and problem solving.",tag:"Programming",l:"https://www.python.org/about/gettingstarted/",ta:["🐍 பைதான் நிரலாக்கம்","நிரலாக்க அடிப்படைகளும் சிக்கல் தீர்வும்."],hi:["🐍 पायथन प्रोग्रामिंग","प्रोग्रामिंग की बुनियादी बातें और समस्या समाधान।"]},
+ {t:"📊 Data Science",d:"Data analysis, statistics and visualization.",tag:"Technical",l:"https://www.kaggle.com/learn",ta:["📊 தரவு அறிவியல்","தரவு பகுப்பாய்வு, புள்ளியியல், காட்சிப்படுத்தல்."],hi:["📊 डेटा साइंस","डेटा विश्लेषण, सांख्यिकी और विज़ुअलाइज़ेशन।"]},
+ {t:"🗣️ Communication",d:"Speaking, writing and professional communication.",tag:"Soft skill",l:"https://www.coursera.org/",ta:["🗣️ தகவல் தொடர்பு","பேச்சு, எழுத்து, தொழில்முறைத் தகவல் தொடர்பு."],hi:["🗣️ संचार कौशल","बोलना, लिखना और पेशेवर संवाद।"]},
+ {t:"🎯 Interview Preparation",d:"Practice for interviews and recruitment.",tag:"Career",l:"https://www.geeksforgeeks.org/",ta:["🎯 நேர்காணல் தயாரிப்பு","நேர்காணல், ஆட்சேர்ப்புக்கான பயிற்சி."],hi:["🎯 इंटरव्यू की तैयारी","इंटरव्यू और भर्ती के लिए अभ्यास।"]},
+ {t:"📄 Resume Building",d:"Create a professional resume.",tag:"Career",l:"https://www.canva.com/resumes/templates/",ta:["📄 ரெஸ்யூம் உருவாக்கம்","தொழில்முறை ரெஸ்யூம் உருவாக்குங்கள்."],hi:["📄 रिज़्यूमे बनाना","पेशेवर रिज़्यूमे बनाएँ।"]},
+ {t:"🎓 SWAYAM Free Courses",d:"Free online courses from Indian universities and institutes.",tag:"Courses",l:"https://swayam.gov.in",ta:["🎓 ஸ்வயம் இலவசப் படிப்புகள்","இந்தியப் பல்கலைக்கழகங்கள், நிறுவனங்களின் இலவச ஆன்லைன் படிப்புகள்."],hi:["🎓 स्वयं निःशुल्क कोर्स","भारतीय विश्वविद्यालयों और संस्थानों के निःशुल्क ऑनलाइन कोर्स।"]},
+ {t:"🚀 Infosys Springboard",d:"Free digital skills and career-readiness courses.",tag:"Courses",l:"https://infyspringboard.onwingspan.com",ta:["🚀 இன்ஃபோசிஸ் ஸ்பிரிங்போர்டு","இலவச டிஜிட்டல் திறன் மற்றும் வேலைத் தயார்நிலைப் படிப்புகள்."],hi:["🚀 इंफोसिस स्प्रिंगबोर्ड","निःशुल्क डिजिटल कौशल और करियर-तैयारी कोर्स।"]}
+];
+const ALL=[...SCHOLARSHIPS,...INTERNSHIPS];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let saved=store.get("sr_saved",[]),applied=store.get("sr_applied",[]),profile=store.get("sr_profile",{}),lang=store.get("sr_lang","en");
+if(!T[lang])lang="en";
+const $=id=>document.getElementById(id);
+function el(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a))n==="class"?e.className=v:e.setAttribute(n,v);e.append(...k);return e}
+function toast(m){const t=el("div",{class:"toast",role:"status"},m);document.body.append(t);setTimeout(()=>t.remove(),2200)}
+function applyLang(){buildAll();document.documentElement.lang=lang;document.querySelectorAll("[data-i18n]").forEach(e=>{e.textContent=T[lang][e.dataset.i18n]||T.en[e.dataset.i18n]});$("lang").value=lang;translateDom()}
+$("lang").onchange=e=>{lang=e.target.value;store.set("sr_lang",lang);applyLang()};
+
+/* UI string dictionary (exact-text match) */
+const D={
+ta:{"Provider":"வழங்குபவர்","Location":"இடம்","Financial support":"நிதி உதவி","Duration":"காலம்","Status":"நிலை","Last checked":"கடைசியாகச் சரிபார்த்தது","Not yet re-verified. Check the official page.":"இன்னும் சரிபார்க்கப்படவில்லை. அதிகாரப்பூர்வ பக்கத்தைப் பாருங்கள்.","Official details ↗":"அதிகாரப்பூர்வ விவரங்கள் ↗","Save":"சேமி","Unsave":"நீக்கு","Mark as applied":"விண்ணப்பித்தேன்","Marked applied ✓":"விண்ணப்பித்தது ✓","For girls":"பெண்களுக்கு","Girls-only schemes":"பெண்களுக்கான திட்டங்கள் மட்டும்","All student stages":"அனைத்து நிலைகள்","All categories":"அனைத்து வகைகள்","All locations":"அனைத்து இடங்கள்","Search...":"தேடு...","Family income":"குடும்ப வருமானம்","Community":"சமூகம்","Remove":"நீக்கு","Nothing here yet.":"இன்னும் எதுவும் இல்லை.","Saved":"சேமித்தவை","Applied":"விண்ணப்பித்தவை","Saved opportunities":"சேமித்த வாய்ப்புகள்","Applications I am tracking":"நான் கண்காணிக்கும் விண்ணப்பங்கள்","Name":"பெயர்","Education":"கல்வி","Stage":"நிலை","Career goal":"தொழில் இலக்கு","Skills":"திறன்கள்","Save Profile":"சுயவிவரத்தைச் சேமி","Optional. Saved only on your device and never sent anywhere.":"விருப்பத்திற்குரியது. உங்கள் சாதனத்தில் மட்டும் சேமிக்கப்படும்.","No matching opportunities found. Try clearing a filter.":"பொருத்தமான வாய்ப்புகள் இல்லை. வடிகட்டியை நீக்கிப் பாருங்கள்.","Check provider listing":"வழங்குபவர் பக்கத்தைப் பாருங்கள்","Start learning →":"கற்கத் தொடங்கு →","Explore":"பார்க்க","Open":"திற","Free resources to learn, grow and prepare.":"கற்க, வளர, தயாராக இலவச வளங்கள்.","Family income limit":"குடும்ப வருமான வரம்பு",
+"Deadline":"கடைசி தேதி","Closed":"முடிந்தது","Closing soon":"விரைவில் முடிகிறது","Open now":"திறந்துள்ளது","Rolling":"தொடர்ச்சியாக","Check official page":"அதிகாரப்பூர்வ பக்கத்தைப் பாருங்கள்","reported":"தெரிவிக்கப்பட்டது","expected":"எதிர்பார்க்கப்படுகிறது","Hide closed":"முடிந்தவற்றை மறை","Sorted by closest deadline: open first, then rolling or unconfirmed, then closed.":"அருகிலுள்ள கடைசி தேதிப்படி வரிசை: முதலில் திறந்தவை, பின்னர் தொடர்ச்சியான அல்லது உறுதிசெய்யப்படாதவை, இறுதியில் முடிந்தவை.",
+"Up to ₹2.5 lakh":"₹2.5 லட்சம் வரை","Up to ₹3.5 lakh":"₹3.5 லட்சம் வரை","Up to ₹4.5 lakh":"₹4.5 லட்சம் வரை","Up to ₹8 lakh":"₹8 லட்சம் வரை","Up to ₹15 lakh":"₹15 லட்சம் வரை","Above ₹15 lakh":"₹15 லட்சத்துக்கு மேல்",
+"Open to all":"அனைவருக்கும்","OBC / EBC / DNT":"OBC / EBC / DNT","Minority communities":"சிறுபான்மை சமூகங்கள்",
+"School students":"பள்ளி மாணவர்கள்","College students":"கல்லூரி மாணவர்கள்","School & college students":"பள்ளி மற்றும் கல்லூரி மாணவர்கள்","After Class 12 (18–25)":"12-ஆம் வகுப்புக்குப் பின் (18–25)","Recent graduates (diploma/UG/PG)":"புதிய பட்டதாரிகள் (டிப்ளமோ/UG/PG)",
+"School":"பள்ளி","Engineering":"பொறியியல்","Diploma":"டிப்ளமோ","General":"பொது","Postgraduate":"முதுநிலை","Science":"அறிவியல்","Professional courses":"தொழில்முறைப் படிப்புகள்","Career exploration":"தொழில் அறிமுகம்","Multiple sectors":"பல துறைகள்","Mechanical & aerospace engineering":"இயந்திர மற்றும் விண்வெளிப் பொறியியல்","Technology & engineering":"தொழில்நுட்பம் மற்றும் பொறியியல்","IT & e-Governance":"IT மற்றும் மின்-ஆளுமை","Urban planning & engineering":"நகர்ப்புறத் திட்டமிடல் மற்றும் பொறியியல்","Science & technology":"அறிவியல் மற்றும் தொழில்நுட்பம்","Policy & Social Welfare":"கொள்கை மற்றும் சமூக நலன்","Technology":"தொழில்நுட்பம்","Policy & governance":"கொள்கை மற்றும் ஆளுமை",
+"All India":"இந்தியா முழுவதும்","Tamil Nadu":"தமிழ்நாடு","Online":"ஆன்லைன்","Across India":"இந்தியா முழுவதும்","Chennai":"சென்னை","Bengaluru":"பெங்களூரு","New Delhi":"புது டெல்லி",
+"Beginner":"தொடக்கநிலை","Programming":"நிரலாக்கம்","Technical":"தொழில்நுட்பம்","Soft skill":"மென்திறன்","Career":"தொழில்","Courses":"படிப்புகள்"},
+hi:{"Provider":"प्रदाता","Location":"स्थान","Financial support":"आर्थिक सहायता","Duration":"अवधि","Status":"स्थिति","Last checked":"अंतिम जाँच","Not yet re-verified. Check the official page.":"अभी दोबारा सत्यापित नहीं। आधिकारिक पेज देखें।","Official details ↗":"आधिकारिक विवरण ↗","Save":"सहेजें","Unsave":"हटाएँ","Mark as applied":"आवेदन किया","Marked applied ✓":"आवेदन किया ✓","For girls":"लड़कियों के लिए","Girls-only schemes":"केवल लड़कियों की योजनाएँ","All student stages":"सभी स्तर","All categories":"सभी श्रेणियाँ","All locations":"सभी स्थान","Search...":"खोजें...","Family income":"पारिवारिक आय","Community":"वर्ग","Remove":"हटाएँ","Nothing here yet.":"अभी कुछ नहीं।","Saved":"सहेजे गए","Applied":"आवेदन किए","Saved opportunities":"सहेजे गए अवसर","Applications I am tracking":"मेरे ट्रैक किए आवेदन","Name":"नाम","Education":"शिक्षा","Stage":"स्तर","Career goal":"करियर लक्ष्य","Skills":"कौशल","Save Profile":"प्रोफ़ाइल सहेजें","Optional. Saved only on your device and never sent anywhere.":"वैकल्पिक। केवल आपके डिवाइस पर सहेजा जाता है।","No matching opportunities found. Try clearing a filter.":"कोई मिलान नहीं मिला। फ़िल्टर हटाकर देखें।","Check provider listing":"प्रदाता का पेज देखें","Start learning →":"सीखना शुरू करें →","Explore":"देखें","Open":"खोलें","Free resources to learn, grow and prepare.":"सीखने और तैयारी के लिए मुफ़्त संसाधन।","Family income limit":"पारिवारिक आय सीमा",
+"Deadline":"अंतिम तिथि","Closed":"बंद","Closing soon":"जल्द बंद होगा","Open now":"खुला है","Rolling":"रोलिंग","Check official page":"आधिकारिक पेज देखें","reported":"बताई गई","expected":"अपेक्षित","Hide closed":"बंद वाले छिपाएँ","Sorted by closest deadline: open first, then rolling or unconfirmed, then closed.":"सबसे निकट अंतिम तिथि के अनुसार क्रम: पहले खुले, फिर रोलिंग या अपुष्ट, फिर बंद।",
+"Up to ₹2.5 lakh":"₹2.5 लाख तक","Up to ₹3.5 lakh":"₹3.5 लाख तक","Up to ₹4.5 lakh":"₹4.5 लाख तक","Up to ₹8 lakh":"₹8 लाख तक","Up to ₹15 lakh":"₹15 लाख तक","Above ₹15 lakh":"₹15 लाख से अधिक",
+"Open to all":"सभी के लिए","OBC / EBC / DNT":"OBC / EBC / DNT","Minority communities":"अल्पसंख्यक समुदाय",
+"School students":"स्कूली विद्यार्थी","College students":"कॉलेज विद्यार्थी","School & college students":"स्कूल और कॉलेज विद्यार्थी","After Class 12 (18–25)":"12वीं के बाद (18–25)","Recent graduates (diploma/UG/PG)":"हाल के स्नातक (डिप्लोमा/UG/PG)",
+"School":"स्कूल","Engineering":"इंजीनियरिंग","Diploma":"डिप्लोमा","General":"सामान्य","Postgraduate":"स्नातकोत्तर","Science":"विज्ञान","Professional courses":"व्यावसायिक पाठ्यक्रम","Career exploration":"करियर परिचय","Multiple sectors":"कई क्षेत्र","Mechanical & aerospace engineering":"मैकेनिकल और एयरोस्पेस इंजीनियरिंग","Technology & engineering":"प्रौद्योगिकी और इंजीनियरिंग","IT & e-Governance":"IT और ई-गवर्नेंस","Urban planning & engineering":"शहरी नियोजन और इंजीनियरिंग","Science & technology":"विज्ञान और प्रौद्योगिकी","Policy & Social Welfare":"नीति और सामाजिक कल्याण","Technology":"प्रौद्योगिकी","Policy & governance":"नीति और शासन",
+"All India":"पूरे भारत में","Tamil Nadu":"तमिलनाडु","Online":"ऑनलाइन","Across India":"पूरे भारत में","Chennai":"चेन्नई","Bengaluru":"बेंगलुरु","New Delhi":"नई दिल्ली",
+"Beginner":"शुरुआती","Programming":"प्रोग्रामिंग","Technical":"तकनीकी","Soft skill":"सॉफ़्ट स्किल","Career":"करियर","Courses":"कोर्स"}
+};
+const tr=s=>(lang!=="en"&&D[lang]&&D[lang][s])||s;
+const orig=new WeakMap();
+function translateDom(){
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+ while((n=w.nextNode())){const o=orig.get(n)??n.nodeValue;orig.set(n,o);const k=o.trim();if(k&&lang!=="en"&&D[lang][k])n.nodeValue=o.replace(k,D[lang][k]);else if(n.nodeValue!==o)n.nodeValue=o}
+}
+/* listing text in the chosen language (falls back to English) */
+const tx=(x,f)=>{const t=lang!=="en"&&TR[x.id]&&TR[x.id][lang]&&TR[x.id][lang][f];return t||({d:x.description,s:x.status,m:x.amount||x.duration,l:x.location||x.region})[f]};
+function buildAll(){setupFilters("scholarships",SCHOLARSHIPS);setupFilters("internships",INTERNSHIPS);renderDash();renderSkills()}
+
+/* routing: #home, #scholarships ... */
+function route(){
+ const id=(location.hash||"#home").slice(1);const page=$(id)?id:"home";
+ document.querySelectorAll(".page").forEach(p=>p.classList.toggle("active",p.id===page));
+ document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+page?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ if(page==="dashboard")renderDash();
+ if(page==="profile")loadProfile();
+ window.scrollTo(0,0);$("main").focus({preventScroll:true});
+}
+window.addEventListener("hashchange",route);
+
+/* deadlines */
+const LOCALE={en:"en-IN",ta:"ta-IN",hi:"hi-IN"};
+function dlInfo(x){
+ if(!x.deadline)return{state:"none"};
+ const end=new Date(x.deadline+"T23:59:59+05:30"),days=Math.ceil((end-Date.now())/864e5);
+ return{state:days<0?"closed":days<=14?"soon":"open",end,days};
+}
+function daysText(n){
+ if(n<=0)return{en:"last day",ta:"இன்றே கடைசி நாள்",hi:"आज अंतिम दिन"}[lang];
+ return{en:n+(n===1?" day left":" days left"),ta:n+" நாட்கள் உள்ளன",hi:n+" दिन शेष"}[lang];
+}
+function fmtDate(d){return d.toLocaleDateString(LOCALE[lang]||"en-IN",{day:"numeric",month:"short",year:"numeric",timeZone:"Asia/Kolkata"})}
+/* open (soonest first) -> no confirmed date -> closed (most recently closed first) */
+function cmpDeadline(a,b){
+ const ia=dlInfo(a),ib=dlInfo(b);
+ const rank=i=>i.state==="closed"?2:i.state==="none"?1:0;
+ const ra=rank(ia),rb=rank(ib);
+ if(ra!==rb)return ra-rb;
+ if(ra===0)return ia.end-ib.end;
+ if(ra===2)return ib.end-ia.end;
+ return a.title.localeCompare(b.title);
+}
+
+/* filters + cards */
+const uniq=(d,k)=>[...new Set(d.map(x=>x[k]).filter(Boolean))].sort();
+function opts(label,vals){const s=el("select",{"aria-label":label},el("option",{value:""},label));vals.forEach(v=>{const[a,b]=Array.isArray(v)?v:[v,v];s.append(el("option",{value:a},b))});return s}
+const INCOME=[["2.5","Up to ₹2.5 lakh"],["3.5","Up to ₹3.5 lakh"],["4.5","Up to ₹4.5 lakh"],["8","Up to ₹8 lakh"],["15","Up to ₹15 lakh"],["99","Above ₹15 lakh"]];
+function setupFilters(p,data){
+ const box=$("f-"+p);box.replaceChildren();const c={};
+ c.aud=opts(tr("All student stages"),uniq(data,"audience"));
+ c.q=el("input",{type:"search","aria-label":"Search",placeholder:tr("Search...")});
+ c.cat=opts(tr("All categories"),uniq(data,"category"));
+ c.reg=opts(tr("All locations"),uniq(data,"region"));
+ box.append(c.aud,c.q,c.cat,c.reg);
+ if(p==="scholarships"){c.inc=opts(tr("Family income"),INCOME);c.com=opts(tr("Community"),uniq(data,"community"));box.append(c.inc,c.com)}
+ c.girls=el("input",{type:"checkbox"});
+ box.append(el("label",{},c.girls," "+tr("Girls-only schemes")));
+ c.hide=el("input",{type:"checkbox"});
+ box.append(el("label",{},c.hide," "+tr("Hide closed")));
+ Object.values(c).forEach(x=>x.addEventListener("input",()=>render(p,data,c)));
+ render(p,data,c);
+}
+function render(p,data,c){
+ const q=c.q.value.toLowerCase(),list=$("list-"+p);list.replaceChildren();
+ const r=data.filter(x=>(!q||[x.title,x.provider,x.description,x.location].join(" ").toLowerCase().includes(q))&&(!c.aud.value||x.audience===c.aud.value)&&(!c.cat.value||x.category===c.cat.value)&&(!c.reg.value||x.region===c.reg.value)&&(!c.girls.checked||x.girlsOnly)
+  &&(!c.hide.checked||dlInfo(x).state!=="closed")
+  &&(!c.inc||!c.inc.value||x.incomeLimit==null||x.incomeLimit>=Number(c.inc.value))&&(!c.com||!c.com.value||x.community==="Open to all"||x.community===c.com.value));
+ r.sort(cmpDeadline);
+ if(!r.length)list.append(el("p",{},tr("No matching opportunities found. Try clearing a filter.")));
+ r.forEach(x=>list.append(card(x,p,()=>render(p,data,c))));
+}
+function card(x,p,again){
+ const sch=p==="scholarships",info=dlInfo(x),c=el("article",{class:"card"+(info.state==="closed"?" is-closed":"")});
+ c.append(el("h3",{},x.title),el("span",{class:"tag"},x.audience),el("span",{class:"tag"},x.category));
+ if(x.girlsOnly)c.append(el("span",{class:"badge"},tr("For girls")));
+ const badgeText=info.state==="closed"?tr("Closed"):info.state==="soon"?tr("Closing soon"):info.state==="open"?tr("Open now"):x.dlLabel==="rolling"?tr("Rolling"):tr("Check official page");
+ c.append(el("span",{class:"badge "+(info.state==="none"?"none":info.state)},badgeText));
+ /* deadline line */
+ let dlText;
+ if(info.state==="none")dlText=x.dlLabel==="rolling"?tr("Rolling"):tr("Check official page");
+ else{
+  dlText=fmtDate(info.end);
+  if(x.dlNote)dlText+=" ("+tr(x.dlNote)+")";
+  if(info.state!=="closed")dlText+=" · "+daysText(info.days);
+ }
+ c.append(el("p",{class:"dl"},el("b",{},tr("Deadline")+": "),dlText));
+ const line=(k,v)=>el("p",{},el("b",{},tr(k)+": "),v);
+ c.append(line("Provider",x.provider),line("Location",tx(x,"l")||tr("Check provider listing")),el("p",{},tx(x,"d")),
+  line(sch?"Financial support":"Duration",tx(x,"m")));
+ if(x.incomeLimit)c.append(line("Family income limit",({en:"Up to ₹"+x.incomeLimit+" lakh per year",ta:"ஆண்டுக்கு ₹"+x.incomeLimit+" லட்சம் வரை",hi:"प्रति वर्ष ₹"+x.incomeLimit+" लाख तक"})[lang]));
+ if(x.status)c.append(line("Status",tx(x,"s")));
+ c.append(el("small",{},x.verified?tr("Last checked")+": "+x.lastVerified:tr("Not yet re-verified. Check the official page.")));
+ const a=el("div",{class:"actions"});
+ a.append(el("a",{href:x.link,target:"_blank",rel:"noopener noreferrer",class:"secondary btn"},tr("Official details ↗")));
+ const sv=el("button",{class:"secondary",type:"button"},saved.includes(x.id)?tr("Unsave"):tr("Save"));
+ const ap=el("button",{class:"primary",type:"button"},applied.includes(x.id)?tr("Marked applied ✓"):tr("Mark as applied"));
+ sv.onclick=()=>{toggle("sr_saved",x.id);again()};ap.onclick=()=>{toggle("sr_applied",x.id);again()};
+ a.append(sv,ap);c.append(a);return c;
+}
+function toggle(key,id){
+ const arr=key==="sr_saved"?saved:applied,n=arr.includes(id)?arr.filter(i=>i!==id):[...arr,id];
+ if(key==="sr_saved")saved=n;else applied=n;store.set(key,n);toast(arr.includes(id)?"Removed":"Saved to your dashboard");
+}
+
+/* dashboard */
+function listInto(box,ids,key){
+ box.replaceChildren();
+ const items=ids.map(i=>ALL.find(x=>x.id===i)).filter(Boolean);
+ if(!items.length)box.append(el("p",{},tr("Nothing here yet.")));
+ items.forEach(x=>{const b=el("button",{class:"secondary",type:"button"},tr("Remove"));b.onclick=()=>{toggle(key,x.id);renderDash()};
+  const i=dlInfo(x),when=i.state==="none"?"":" · "+tr("Deadline")+": "+fmtDate(i.end);
+  box.append(el("div",{class:"row"},el("span",{},el("a",{href:x.link,target:"_blank",rel:"noopener noreferrer"},x.title),when),b))});
+}
+function renderDash(){
+ $("welcome").textContent=profile.name?"Welcome, "+profile.name+"!":"Your saved and tracked opportunities.";
+ $("savedCount").textContent=saved.length;$("appliedCount").textContent=applied.length;
+ listInto($("savedList"),saved,"sr_saved");listInto($("appliedList"),applied,"sr_applied");
+}
+
+/* skills */
+function renderSkills(){
+ const box=$("skillList");box.replaceChildren();
+ SKILLS.forEach(s=>{const[t,d]=(lang!=="en"&&s[lang])||[s.t,s.d];
+  box.append(el("div",{class:"card"},el("h3",{},t),el("p",{},d),el("span",{class:"tag"},s.tag),el("br"),el("a",{href:s.l,target:"_blank",rel:"noopener noreferrer"},"Start learning →")))});
+}
+
+/* profile */
+const pf={name:"pName",education:"pEdu",year:"pYear",goal:"pGoal",skills:"pSkills"};
+function loadProfile(){for(const[k,id]of Object.entries(pf))$(id).value=profile[k]||""}
+$("profileForm").onsubmit=e=>{e.preventDefault();for(const[k,id]of Object.entries(pf))profile[k]=$(id).value.trim();store.set("sr_profile",profile);toast("Profile saved on this device")};
+$("clearData").onclick=()=>{if(!confirm("Delete all saved data from this browser?"))return;["sr_saved","sr_applied","sr_profile"].forEach(k=>localStorage.removeItem(k));saved=[];applied=[];profile={};toast("Data deleted")};
+
+/* init */
+applyLang();route();
+</script>
+<script>
+/* SheRise upgrades */
+(function () {
+"use strict";
+
+const nav = document.querySelector("nav");
+nav.insertBefore(el("a", { href: "#match" }, "✨ Find my matches"), nav.querySelector('a[href="#dashboard"]'));
+
+const sec = el("section", { id: "match", class: "page" });
+sec.innerHTML = `
+<div class="section-title"><h2>Find My Matches ✨</h2><p>Answer 5 quick questions to see only the scholarships and internships you may qualify for. Nothing leaves your device.</p></div>
+<form id="matchForm">
+<label for="mStage">I am</label>
+<select id="mStage"><option value="school">A school student</option><option value="college">A college student</option><option value="grad">A recent graduate / after Class 12</option></select>
+<label for="mGirl">Applying as</label>
+<select id="mGirl"><option value="yes">A girl / woman</option><option value="no">Not applicable</option></select>
+<label for="mInc">Family income per year</label>
+<select id="mInc"><option value="2">Up to ₹2 lakh</option><option value="2.5">Up to ₹2.5 lakh</option><option value="3">Up to ₹3 lakh</option><option value="3.5">Up to ₹3.5 lakh</option><option value="4.5">Up to ₹4.5 lakh</option><option value="6">Up to ₹6 lakh</option><option value="8">Up to ₹8 lakh</option><option value="15">Up to ₹15 lakh</option><option value="999">Above ₹15 lakh</option></select>
+<label for="mCom">Community</label>
+<select id="mCom"><option value="">General / prefer not to say</option><option>OBC / EBC / DNT</option><option>Minority communities</option></select>
+<label for="mState">State</label>
+<select id="mState"><option>Tamil Nadu</option><option>Other state</option></select>
+<label style="display:flex;gap:8px;align-items:center;font-weight:normal"><input id="mHide" type="checkbox" checked style="width:auto;margin:0"> Hide closed listings</label>
+<br><button class="primary" type="submit">Show my matches</button>
+</form>
+<p class="sortnote" id="mNote"></p>
+<div id="matchOut" class="cards" aria-live="polite"></div>`;
+$("main").append(sec);
+
+const AUD = {
+  school: a => a.includes("School"),
+  college: a => a.includes("College") || a === "School & college students" || a.startsWith("After Class 12"),
+  grad: a => a.startsWith("Recent graduates") || a.startsWith("After Class 12") || a.includes("College")
+};
+
+function runMatch() {
+  const stage = $("mStage").value, girl = $("mGirl").value === "yes", inc = Number($("mInc").value),
+        com = $("mCom").value, state = $("mState").value, hide = $("mHide").checked;
+  const r = ALL.filter(x =>
+    AUD[stage](x.audience) &&
+    (girl || !x.girlsOnly) &&
+    (x.incomeLimit == null || inc <= x.incomeLimit) &&
+    (x.community == null || x.community === "Open to all" || x.community === com) &&
+    (x.region !== "Tamil Nadu" || state === "Tamil Nadu") &&
+    (!hide || dlInfo(x).state !== "closed")
+  ).sort(cmpDeadline);
+  const out = $("matchOut"); out.replaceChildren();
+  $("mNote").textContent = r.length + " possible match" + (r.length === 1 ? "" : "es") + ". Eligibility is a first filter only: confirm on each official page.";
+  if (!r.length) out.append(el("p", {}, "No matches. Try a higher income band or untick 'Hide closed'."));
+  r.forEach(x => out.append(card(x, x.id[0] === "s" ? "scholarships" : "internships", runMatch)));
+}
+$("matchForm").addEventListener("submit", e => { e.preventDefault(); runMatch(); });
+
+const home = document.querySelector("#home .hero");
+const open = ALL.filter(x => ["open", "soon"].includes(dlInfo(x).state));
+const soon = ALL.filter(x => dlInfo(x).state === "soon").sort(cmpDeadline).slice(0, 3);
+const strip = el("div", { style: "padding:30px 7% 0" });
+const stats = el("div", { class: "stats" },
+  ...[[ALL.length, "Listings"], [open.length, "Open with a date"], [ALL.filter(x => x.girlsOnly).length, "Girls-only"], [soon.length ? soon.length + "+" : 0, "Closing in 14 days"]]
+    .map(([n, t]) => el("div", { class: "stat" }, el("strong", {}, String(n)), t)));
+strip.append(stats);
+if (soon.length) {
+  const box = el("div", { class: "card" }, el("h3", {}, "⏰ Closing soon"));
+  soon.forEach(x => box.append(el("div", { class: "row" }, el("a", { href: x.link, target: "_blank", rel: "noopener noreferrer" }, x.title), el("span", {}, daysText(dlInfo(x).days)))));
+  strip.append(box);
+}
+strip.append(el("p", { style: "text-align:center;margin-top:18px" }, el("a", { class: "primary btn", href: "#match" }, "✨ Find scholarships that fit me")));
+home.after(strip);
+
+const dash = $("dashboard");
+const btn = el("button", { class: "secondary", type: "button", style: "margin-top:12px" }, "📅 Add my saved deadlines to calendar (.ics)");
+dash.querySelector(".stats").after(btn);
+const esc = s => String(s).replace(/[\\;,]/g, m => "\\" + m).replace(/\n/g, "\\n");
+btn.onclick = () => {
+  const items = saved.map(i => ALL.find(x => x.id === i)).filter(x => x && x.deadline && dlInfo(x).state !== "closed");
+  if (!items.length) { toast("Save an open listing with a deadline first"); return; }
+  const stamp = new Date().toISOString().replace(/[-:]/g, "").slice(0, 15) + "Z";
+  const ev = items.map(x => {
+    const d = x.deadline.replace(/-/g, "");
+    return ["BEGIN:VEVENT", "UID:" + x.id + "@sherise", "DTSTAMP:" + stamp, "DTSTART;VALUE=DATE:" + d,
+      "SUMMARY:" + esc("Deadline: " + x.title + (x.dlNote ? " (" + x.dlNote + ", verify)" : "")),
+      "DESCRIPTION:" + esc("Confirm on the official page: " + x.link),
+      "BEGIN:VALARM", "TRIGGER:-P3D", "ACTION:DISPLAY", "DESCRIPTION:Deadline in 3 days", "END:VALARM", "END:VEVENT"].join("\r\n");
+  });
+  const ics = "BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SheRise//EN\r\n" + ev.join("\r\n") + "\r\nEND:VCALENDAR";
+  const a = el("a", { href: URL.createObjectURL(new Blob([ics], { type: "text/calendar" })), download: "sherise-deadlines.ics" });
+  document.body.append(a); a.click(); a.remove();
+  toast("Calendar file downloaded");
+};
+
+const share = el("button", { type: "button", class: "secondary", style: "padding:6px 10px;font-size:13px" }, "🔗 Share");
+share.onclick = async () => {
+  const data = { title: "SheRise", text: "Scholarships and internships for girls and students in India", url: location.href.split("#")[0] };
+  try { if (navigator.share) await navigator.share(data); else { await navigator.clipboard.writeText(data.url); toast("Link copied"); } } catch {}
+};
+nav.append(share);
+
+route();
+})();
+</script>
+</body>
+</html>
